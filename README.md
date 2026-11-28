@@ -13,6 +13,10 @@ We chose the center of 0.50 and the spread of 0.10 because the hidden labels are
 # Scientific Paper overleaf website: 
 https://www.overleaf.com/project/6b0b369bc63ce502d88b4ef8/share#b7334d6dbea0beca3a804ca07c0d90c27d78204664545371
 
+# Valence and Arousal in Parliamentary Speech
+
+Group 33’s project for the HFactory challenge at the 2026 Hi! PARIS Hi!ckathon. We use unsupervised factor analysis to estimate the emotional tone (valence) and intensity (arousal) of parliamentary speeches from unlabeled text features.
+
 ## Run the Factor Analysis model
 
 Make sure Python 3 is installed. From the directory containing `factor_emotion.py`, install the dependencies:
