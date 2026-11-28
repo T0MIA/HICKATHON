@@ -12,3 +12,30 @@ We chose the center of 0.50 and the spread of 0.10 because the hidden labels are
 
 # Scientific Paper overleaf website: 
 https://www.overleaf.com/project/6b0b369bc63ce502d88b4ef8/share#b7334d6dbea0beca3a804ca07c0d90c27d78204664545371
+
+## Run the Factor Analysis model
+
+Make sure Python 3 is installed. From the directory containing `factor_emotion.py`, install the dependencies:
+
+```bash
+python3 -m pip install numpy pandas scikit-learn
+```
+
+Place the three challenge CSV files in the same directory as the script:
+
+```text
+factor_emotion.py
+x_train_final.csv   # Training features
+x_test_final.csv    # Test features
+y_test_zero.csv     # Submission template
+```
+
+Run the full pipeline from that directory:
+
+```bash
+python3 factor_emotion.py full --data .
+```
+
+The script fits separate Factor Analysis models for valence and arousal. It prints the signed loadings, mean scores by chamber, and held-out Spearman correlations in the terminal. It then writes `submission_factor_analysis_with_means.csv` to the current directory.
+
+If the CSV files are in a `dataset/` subdirectory, run `python3 factor_emotion.py full --data ./dataset` instead.
