@@ -19,13 +19,15 @@ Group 33’s project for the HFactory challenge at the 2026 Hi! PARIS Hi!ckathon
 
 ## Factor Analysis for Valence and Arousal
 
-We fit a separate one-factor model for each dimension. Each model learns which features tend to vary together across speeches. For example, speeches with higher mean lexical valence may also contain a larger proportion of high-valence words. The valence factor captures this shared pattern.
+We fit a separate one-factor model for each dimension. The valence model uses 10 features, including NRC valence summaries, negation cues, and positive and negative language markers. The arousal model uses 9 features, including NRC arousal summaries, intensifiers, and cues around exclamations.
 
-For each new speech, the models produce one valence score and one arousal score. We use predefined anchor features to orient each factor so that higher scores correspond to more positive language or greater emotional intensity, respectively. We standardize the scores using the mean and standard deviation of the fitting sample.
+Each model learns which features tend to vary together across speeches. For example, speeches with higher mean lexical valence may also contain a larger proportion of high-valence words. The valence factor captures this shared pattern while allowing each feature to vary on its own. We fit the models on unlabeled training rows and reuse the fitted preprocessing when scoring new speeches.
 
-We convert each standardized score `z` into a submission prediction in `[0, 1]` using `y_hat = clip(0.50 + 0.10 * z, 0, 1)`.
+For each speech, the models produce one valence score and one arousal score. We choose each factor's sign so that its high anchor has a larger signed loading than its low anchor. For valence, the anchors are the fractions of words with NRC valence above 0.60 and below 0.40. For arousal, they are the contextual high-arousal fraction and the fraction of words with NRC arousal below 0.40.
 
-Because training labels are unavailable for calibration, we use a fixed center of 0.50 and a scale factor of 0.10.
+We standardize the oriented scores using the mean and standard deviation of the fitting sample. Each standardized score `z` is converted into a submission prediction in `[0, 1]` using `y_hat = clip(0.50 + 0.10 * z, 0, 1)`. We use the same fixed mapping for both dimensions because training labels are unavailable for calibration.
+
+We inspect the signed loadings, compare mean scores across chambers, and use held-out Spearman correlations to check how the scores vary with speech length and NRC lexicon coverage.
 
 ## Run the Factor Analysis model
 
