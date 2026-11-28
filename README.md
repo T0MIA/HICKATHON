@@ -7,3 +7,7 @@ For each new speech, the models produce one valence score and one arousal score.
 \hat{y} = \operatorname{clip}(0.50 + 0.10z,\; 0,\; 1).
 \]
 We chose the center of 0.50 and the spread of 0.10 because the hidden labels are unavailable for calibration.
+
+
+
+# Scientific Paper overleaf website: https://www.overleaf.com/project/6b0b369bc63ce502d88b4ef8/share#b7334d6dbea0beca3a804ca07c0d90c27d78204664545371
