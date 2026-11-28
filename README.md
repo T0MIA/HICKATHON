@@ -23,11 +23,7 @@ We fit a separate one-factor model for each dimension. Each model learns which f
 
 For each new speech, the models produce one valence score and one arousal score. We use predefined anchor features to orient each factor so that higher scores correspond to more positive language or greater emotional intensity, respectively. We standardize the scores using the mean and standard deviation of the fitting sample.
 
-We convert each standardized score $z$ into a submission prediction in $[0,1]$.
-
-$$
-\hat{y} = \operatorname{clip}(0.50 + 0.10z,\, 0,\, 1)
-$$
+We convert each standardized score `z` into a submission prediction in `[0, 1]` using `y_hat = clip(0.50 + 0.10 * z, 0, 1)`.
 
 Because training labels are unavailable for calibration, we use a fixed center of 0.50 and a scale factor of 0.10.
 
