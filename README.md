@@ -17,6 +17,20 @@ https://www.overleaf.com/project/6b0b369bc63ce502d88b4ef8/share#b7334d6dbea0beca
 
 Group 33’s project for the HFactory challenge at the 2026 Hi! PARIS Hi!ckathon. We use unsupervised factor analysis to estimate the emotional tone (valence) and intensity (arousal) of parliamentary speeches from unlabeled text features.
 
+## Factor Analysis for Valence and Arousal
+
+We fit a separate one-factor model for each dimension. Each model learns which features tend to vary together across speeches. For example, speeches with higher mean lexical valence may also contain a larger proportion of high-valence words. The valence factor captures this shared pattern.
+
+For each new speech, the models produce one valence score and one arousal score. We use predefined anchor features to orient each factor so that higher scores correspond to more positive language or greater emotional intensity, respectively. We standardize the scores using the mean and standard deviation of the fitting sample.
+
+We convert each standardized score $z$ into a submission prediction in $[0,1]$.
+
+$$
+\hat{y} = \operatorname{clip}(0.50 + 0.10z,\, 0,\, 1)
+$$
+
+Because training labels are unavailable for calibration, we use a fixed center of 0.50 and a scale factor of 0.10.
+
 ## Run the Factor Analysis model
 
 Make sure Python 3 is installed. From the directory containing `factor_emotion.py`, install the dependencies:
