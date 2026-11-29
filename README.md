@@ -8,6 +8,9 @@ Yann
 # Scientific Paper overleaf website: 
 https://www.overleaf.com/project/6b0b369bc63ce502d88b4ef8/share#b7334d6dbea0beca3a804ca07c0d90c27d78204664545371
 
+# Version updated 29/11/26 1:00 a.m.
+https://www.overleaf.com/project/6b0c138781ea1299bb356b6f/share#390d9ba3be3bea7ffffaef4b09e93a41889a6089cb1cfdb7
+
 # Valence and Arousal in Parliamentary Speech
 
 Group 33’s project for the HFactory challenge at the 2026 Hi! PARIS Hi!ckathon. We use unsupervised factor analysis to estimate the emotional tone (valence) and intensity (arousal) of parliamentary speeches from unlabeled text features.
