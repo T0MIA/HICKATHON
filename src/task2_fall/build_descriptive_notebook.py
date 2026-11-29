@@ -1038,6 +1038,151 @@ plt.show()
 """
     )
 
+    md(
+        """
+### 5.3 Slider temporel interactif dans le plan `est_V × est_A` (Plotly)
+
+Version **interactive avec curseur temporel et bouton Play / Pause** du plan `est_V × est_A` (fenêtre glissante ±2 ans pour une lecture fluide année par année de 1990 à 2024), utilisant exactement la même palette de couleurs que le graphe R. Une copie HTML autonome est également exportée dans `src/task2_fall/artifacts/va_temporal_slider.html`.
+"""
+    )
+
+    code(
+        """
+import plotly.graph_objects as go
+
+# Build sliding ±2-year frames across 1990..2024 for smooth visual continuity
+df_va["year"] = df["year"]
+df_va["parl_label"] = df["parliament_label"]
+slider_years = list(range(1990, 2025))
+initial_year = 2013
+
+def build_traces_for_year(center_year: int) -> list[go.Scattergl]:
+    sub = df_va[df_va["year"].between(center_year - 2, center_year + 2)]
+    traces = []
+    # Grey background: non-fallacious
+    bg = sub[sub["fallacy_type"] == "Non fallacieux"]
+    traces.append(
+        go.Scattergl(
+            x=bg["est_V_jit"].round(3),
+            y=bg["est_A_jit"].round(3),
+            mode="markers",
+            name="Non fallacieux",
+            marker=dict(color=R_PALETTE["Non fallacieux"], size=5, opacity=0.30),
+            hoverinfo="skip",
+        )
+    )
+    # Colored foreground: each fallacy type in exact R order
+    for lbl in R_LEGEND_ORDER[1:]:
+        grp = sub[sub["fallacy_type"] == lbl]
+        traces.append(
+            go.Scattergl(
+                x=grp["est_V_jit"].round(3),
+                y=grp["est_A_jit"].round(3),
+                mode="markers",
+                name=lbl,
+                marker=dict(color=R_PALETTE[lbl], size=7.5, opacity=0.88),
+                customdata=np.stack([grp["parl_label"], grp["year"], grp["heat"].round(2)], axis=-1) if len(grp) > 0 else [],
+                hovertemplate=(
+                    f"<b>{lbl}</b><br>"
+                    "%{customdata[0]} (%{customdata[1]})<br>"
+                    "est_V=%{x:.2f} · est_A=%{y:.2f} · heat=%{customdata[2]:+.2f}<extra></extra>"
+                ),
+            )
+        )
+    return traces
+
+frames = []
+for y in slider_years:
+    sub_y = df_va[df_va["year"].between(y - 2, y + 2)]
+    n_tot = len(sub_y)
+    n_fal = int(sub_y["fallacieux"].astype(bool).sum())
+    pct = 100.0 * n_fal / max(n_tot, 1)
+    frames.append(
+        go.Frame(
+            name=str(y),
+            data=build_traces_for_year(y),
+            layout=go.Layout(
+                title_text=(
+                    f"Plan Valence (est_V) × Arousal (est_A) — Fenêtre {y-2}–{y+2} "
+                    f"(n = {n_tot:,}, {n_fal} fallacieux = {pct:.1f} %)"
+                ).replace(",", " ")
+            ),
+        )
+    )
+
+fig_slider = go.Figure(
+    data=build_traces_for_year(initial_year),
+    frames=frames,
+)
+
+sub_init = df_va[df_va["year"].between(initial_year - 2, initial_year + 2)]
+fig_slider.update_layout(
+    title=(
+        f"Plan Valence (est_V) × Arousal (est_A) — Fenêtre {initial_year-2}–{initial_year+2} "
+        f"(n = {len(sub_init):,}, {int(sub_init['fallacieux'].sum())} fallacieux = {sub_init['fallacieux'].mean()*100:.1f} %)"
+    ).replace(",", " "),
+    xaxis=dict(title="Valence estimée (est_V)", range=[0, 1], zeroline=False, gridcolor="#eaeaea"),
+    yaxis=dict(title="Arousal estimé (est_A)", range=[0, 1], zeroline=False, gridcolor="#eaeaea"),
+    shapes=[
+        dict(type="line", x0=0.5, x1=0.5, y0=0, y1=1, line=dict(color="grey", width=1, dash="dash")),
+        dict(type="line", x0=0, x1=1, y0=0.5, y1=0.5, line=dict(color="grey", width=1, dash="dash")),
+    ],
+    template="plotly_white",
+    height=600,
+    legend=dict(title="Type de raisonnement", itemsizing="constant"),
+    updatemenus=[
+        dict(
+            type="buttons",
+            showactive=False,
+            x=0.0,
+            y=-0.16,
+            xanchor="left",
+            direction="left",
+            buttons=[
+                dict(
+                    label="▶ Play",
+                    method="animate",
+                    args=[None, {"frame": {"duration": 420, "redraw": True}, "fromcurrent": True}],
+                ),
+                dict(
+                    label="⏸ Pause",
+                    method="animate",
+                    args=[[None], {"frame": {"duration": 0, "redraw": False}, "mode": "immediate"}],
+                ),
+            ],
+        )
+    ],
+    sliders=[
+        dict(
+            active=slider_years.index(initial_year),
+            x=0.18,
+            len=0.82,
+            y=-0.14,
+            currentvalue=dict(prefix="Année centrale (±2 ans) : ", font=dict(size=12)),
+            steps=[
+                dict(
+                    label=str(y),
+                    method="animate",
+                    args=[[str(y)], {"frame": {"duration": 0, "redraw": True}, "mode": "immediate"}],
+                )
+                for y in slider_years
+            ],
+        )
+    ],
+)
+
+fig_slider.write_html(ARTIFACTS_DIR / "va_temporal_slider.html", include_plotlyjs="cdn")
+fig_slider.show()
+"""
+    )
+
+    md(
+        """
+### Analyse — Lecture dynamique du slider temporel
+Le slider interactif confirme visuellement la stabilité du foyer fallacieux dans le quadrant supérieur gauche (`est_V < 0,40`, `est_A > 0,55`) sur 35 ans, tout en mettant en relief les vagues successives d'intensification (notamment autour de 2008–2013 puis 2018–2023) où les points rouges (*Ad hominem*), orange (*Appel à l'émotion*) et roses (*Slogan*) se densifient nettement.
+"""
+    )
+
     # ------------------------------------------------------------------
     # Section 6 (NEW): Fine-grained temporal evolution by fallacy type
     # ------------------------------------------------------------------

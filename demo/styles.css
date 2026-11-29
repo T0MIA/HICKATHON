@@ -788,6 +788,236 @@ textarea {
   color: var(--ink);
 }
 
+/* Interactive Temporal Valence x Arousal Explorer */
+.va-live-kpis {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.va-mini-kpi {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.35rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 96px;
+}
+
+.va-k-lbl {
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+}
+
+.va-k-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.va-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.va-slider-group {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex: 1 1 340px;
+}
+
+.btn-sm {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+.va-year-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--navy-soft);
+  padding: 0.28rem 0.65rem;
+  border-radius: 7px;
+  min-width: 92px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#vaYearSlider {
+  flex: 1;
+  accent-color: var(--navy);
+  cursor: pointer;
+}
+
+.va-filters-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.va-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.va-ctrl select {
+  padding: 0.36rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+.va-stage-grid {
+  display: grid;
+  grid-template-columns: 1fr 255px;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.va-canvas-wrap {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.45rem;
+  overflow: hidden;
+}
+
+#vaCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+}
+
+.va-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(19, 34, 56, 0.94);
+  color: #ffffff;
+  font-size: 0.78rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 7px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  z-index: 10;
+  max-width: 240px;
+  line-height: 1.4;
+}
+
+.va-tooltip.hidden {
+  display: none;
+}
+
+.va-legend-panel {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.va-legend-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--navy);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.va-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.va-leg-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.24rem 0.4rem;
+  font-size: 0.77rem;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.12s ease;
+}
+
+.va-leg-item:hover {
+  background: #edf1f7;
+}
+
+.va-leg-item.active {
+  background: var(--navy-soft);
+  border-color: var(--navy);
+  font-weight: 700;
+}
+
+.va-leg-item.dimmed {
+  opacity: 0.42;
+}
+
+.va-leg-left {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.va-leg-cnt {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.va-legend-foot {
+  margin-top: 0.65rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
 /* White Book empirical findings section */
 .wb-section {
   margin-top: 1.5rem;
@@ -923,6 +1153,9 @@ textarea {
     grid-template-columns: 1fr;
   }
   .wb-grid {
+    grid-template-columns: 1fr;
+  }
+  .va-stage-grid {
     grid-template-columns: 1fr;
   }
 }

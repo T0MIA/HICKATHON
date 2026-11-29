@@ -174,11 +174,11 @@ def compute_white_book_effects(df: pd.DataFrame) -> list[dict[str, Any]]:
 
     labels = {
         "fallacy_ad_hominem": "Ad hominem",
-        "fallacy_appel_emotion": "Appel à l'émotion",
+        "fallacy_appel_emotion": "Appeal to emotion",
         "fallacy_slogan": "Slogan",
-        "fallacy_fausse_cause": "Fausse cause",
-        "fallacy_pente_glissante": "Pente glissante",
-        "fallacy_appel_autorite": "Appel à l'autorité",
+        "fallacy_fausse_cause": "False cause",
+        "fallacy_pente_glissante": "Slippery slope",
+        "fallacy_appel_autorite": "Appeal to authority",
     }
     roles = {
         "fallacy_appel_emotion": "positive_control",
@@ -353,231 +353,225 @@ def build_web_model(df: pd.DataFrame, max_features: int = 4000) -> dict[str, Any
     }
 
 
-# Handcrafted, domain-grounded interpretations for 10 remarkable real speeches (rule 7 bis respected)
+# Handcrafted, domain-grounded English interpretations for 10 remarkable real speeches (rule 7 bis respected)
 CURATED_SPECS: list[dict[str, Any]] = [
     {
         "id": 55300,
-        "short_title": "Assemblée nationale — Écraser l'identité rurale",
-        "tag": "Réaction en séance • Ad hominem + Émotion",
+        "short_title": "French National Assembly — Crushing rural identity",
+        "tag": "Chamber reaction • Ad hominem + Appeal to emotion",
         "badge_type": "reaction",
         "why_flagged": (
-            "L'intervention impute directement une intention malveillante à la majorité (« Votre objectif, "
-            "c'est de faire en sorte que [...] écrase l'identité des territoires ruraux »), mêlant procès "
-            "d'intention (ad hominem), caricature de la position adverse (homme de paille) et dramatisation "
-            "identitaire (appel à l'émotion)."
+            "The passage attributes a hostile motive directly to the parliamentary majority "
+            "(« Votre objectif, c'est de faire en sorte que [...] écrase l'identité des territoires ruraux »), "
+            "combining motive-impugning ad hominem, a caricature of the opposing policy (straw man), "
+            "and territorial identity dramatisation (appeal to emotion)."
         ),
         "why_chamber_boils": (
-            "L'attaque frontale en 2e personne (« Votre objectif ») associée à un verbe violent (« écrase ») "
-            "crée un double effet : elle galvanise le propre camp — le compte rendu note immédiatement "
-            "« (« Très bien ! » et applaudissements) » — tout en braquant la majorité. Dans nos régressions "
-            "contrôlées sur 10 000 discours, l'ad hominem est le premier moteur de chaleur (+1,38 SD) et "
-            "tire nettement les interruptions/réactions à la hausse (+1,12 pp), confirmant Osnabrügge et al. (2021) "
-            "sur l'usage stratégique de la rhétorique émotive pour l'audience."
+            "A direct second-person accusation (« Votre objectif ») paired with violent imagery (« écrase ») "
+            "triggers a dual chamber reaction: it galvanises the speaker's own benches — the transcript "
+            "immediately records « (« Très bien ! » et applaudissements) » — while antagonising the majority. "
+            "In our controlled regressions on 10,000 speeches, ad hominem is the strongest driver of emotional "
+            "heat (+1.38 SD) and raises explicit reactions/interruptions (+1.12 pp), consistent with Osnabrügge "
+            "et al. (2021) on strategic emotive rhetoric."
         ),
         "pre_delivery_tip": (
-            "Remplacer le procès d'intention (« Votre objectif, c'est d'écraser... ») par une critique "
-            "des effets mesurables du découpage territorial (« Ce mode de calcul réduit mécaniquement la "
-            "représentation des cantons ruraux de X % ») permet de conserver la force du fond sans déclencher l'escalade."
+            "Replace motive attribution (« Your goal is to crush... ») with the measurable distributional "
+            "impact of the bill (« This redistricting formula reduces rural seat share by X% ») to keep the "
+            "critique sharp without triggering personal escalation."
         ),
         "literature_ref": "Goffredo et al. (2022) · Osnabrügge et al. (2021) · Heritage & Greatbatch (1986)",
     },
     {
         "id": 75002,
-        "short_title": "Assemblée nationale — « Supprimer la fête des mères ? »",
-        "tag": "Réaction en séance • Pente glissante + Tu quoque",
+        "short_title": "French National Assembly — \"Abolish Mother's Day next?\"",
+        "tag": "Chamber reaction • Slippery slope + Tu quoque",
         "badge_type": "reaction",
         "why_flagged": (
-            "Le passage combine une dénonciation d'incohérence (« souligner l'incohérence de vos positions », "
-            "tu quoque) avec une extrapolation dramatisée sans lien logique démontré (« Pourquoi ne pas "
-            "supprimer demain le mot « maternité », ou bien la fête des mères ? », pente glissante + homme de paille)."
+            "The excerpt pairs an accusation of inconsistency (« souligner l'incohérence de vos positions », "
+            "tu quoque) with an unsupported rhetorical leap (« Pourquoi ne pas supprimer demain le mot "
+            "« maternité », ou bien la fête des mères ? », slippery slope + straw man)."
         ),
         "why_chamber_boils": (
-            "Accuser l'adversaire d'hypocrisie déclenche une hostilité immédiate dans l'hémicycle : Jordan et al. (2017) "
-            "montrent que la perception d'hypocrisie suscite une réaction morale particulièrement vive car elle donne "
-            "le sentiment d'être trompé. La question rhétorique catastrophiste en fin de séquence amplifie l'arousal "
-            "(est_A = 0,80) et déclenche une réaction explicite consignée au procès-verbal."
+            "Calling out perceived hypocrisy is a well-established trigger of hostility: Jordan et al. (2017) "
+            "show that people react strongly to hypocrisy because it feels like a false moral signal that "
+            "dupes listeners. Closing on a dramatic rhetorical question drives high arousal (est_A = 0.80) "
+            "and provokes an explicit reaction logged in the parliamentary minutes."
         ),
         "pre_delivery_tip": (
-            "Isoler le point juridique précis (les règles de transmission du nom) et questionner sa cohérence "
-            "avec le droit existant, sans extrapoler vers des scénarios symboliques hors du texte débattu."
+            "Keep focus on the specific statutory rule under debate (surname transmission criteria) and "
+            "compare it directly to existing legal precedent rather than extrapolating to unrelated symbols."
         ),
         "literature_ref": "Jordan et al. (2017) · Algan et al. (2025)",
     },
     {
         "id": 643305,
-        "short_title": "UK House of Commons — Défiance totale sur le vote (Brexit)",
-        "tag": "Ad hominem pur • Très forte chaleur",
+        "short_title": "UK House of Commons — Distrust over Brexit vote timing",
+        "tag": "Pure ad hominem • Extreme heat",
         "badge_type": "hot",
         "why_flagged": (
-            "Sous forme d'une unique question rhétorique accusatrice (« Why would anyone believe a word... "
-            "only hope of survival is to delay the vote »), le discours attaque la crédibilité et les "
-            "mobiles personnels de survie politique du gouvernement plutôt que le contenu de l'accord."
+            "Framed as a single accusatory rhetorical question (\"Why would anyone believe a word... "
+            "only hope of survival is to delay the vote\"), the speech targets the Government's integrity "
+            "and political survival motives rather than the substance of the motion."
         ),
         "why_chamber_boils": (
-            "Cet extrait illustre l'ad hominem « pur » à chaleur extrême (heat = +0,75, soit +2,79 SD) "
-            "malgré un format très court (58 mots) et un lexique NRC presque neutre (0,55). Mettre en doute "
-            "la sincérité de l'interlocuteur (« believe a word ») bloque le débat de fond et pousse la salle "
-            "dans un registre défensif ou railleur typique des séances tendues aux Communes."
+            "A textbook example of pure ad hominem reaching extreme emotional heat (heat = +0.75, +2.79 SD) "
+            "in just 58 words with near-neutral NRC lexical valence (0.55). Questioning basic truthfulness "
+            "(\"believe a word\") shifts the floor from policy deliberation to defensive confrontation."
         ),
         "pre_delivery_tip": (
-            "Formuler la question sur le calendrier institutionnel (« Quelle garantie procédurale assure que "
-            "le vote aura bien lieu avant le X ? ») plutôt que sur la survie politique supposée du gouvernement."
+            "Frame the intervention around procedural accountability (\"What binding parliamentary mechanism "
+            "guarantees a vote before date X?\") rather than speculating on survival motives."
         ),
         "literature_ref": "Goffredo et al. (2022) · Jordan et al. (2017)",
     },
     {
         "id": 336078,
-        "short_title": "Sénat — « Mais qu'en savez-vous ? Manque de respect »",
-        "tag": "Ad hominem frontal • Sénat (chambre calme)",
+        "short_title": "French Senate — \"What do you know? Lack of respect\"",
+        "tag": "Direct ad hominem • Calm upper chamber",
         "badge_type": "hot",
         "why_flagged": (
-            "Une rafale d'interpellations directes à la 2e personne (« Mais qu'en savez-vous ? Avez-vous su "
-            "les entendre ? ») culmine dans une disqualification morale directe (« vous faites preuve au pire "
-            "d'un manque de respect, au mieux d'une méconnaissance »)."
+            "A volley of direct second-person challenges (« Mais qu'en savez-vous ? Avez-vous su les entendre ? ») "
+            "culminates in a personal moral rebuke (« vous faites preuve au pire d'un manque de respect, au mieux "
+            "d'une méconnaissance »)."
         ),
         "why_chamber_boils": (
-            "Même au Sénat — la chambre la moins conflictuelle de notre corpus (4,7 % de discours fallacieux) — "
-            "la concentration de pronoms de 2e personne fait bondir la probabilité d'ad hominem (de 3 % à 20 % "
-            "dans le dernier tiers de densité « vous/you ») et propulse la chaleur à +0,70 (+2,62 SD). "
-            "L'interpellation personnelle transforme un désaccord normatif en affrontement interpersonnel."
+            "Even in the French Senate — the calmest chamber in our corpus (only 4.7% flagged speeches) — "
+            "high second-person address density pushes ad hominem prevalence up nearly sevenfold (from 3% to "
+            "20% in the top tertile of 'you/vous' density) and lifts heat to +0.70 (+2.62 SD)."
         ),
         "pre_delivery_tip": (
-            "S'appuyer directement sur les auditions et témoignages recueillis en commission (« Les auditions "
-            "montrent que... ») plutôt que de mettre en cause la bonne foi ou la compétence personnelle d'un collègue."
+            "Ground the rebuttal directly in committee hearings and empirical testimony (« The hearings "
+            "documented that... ») rather than questioning a colleague's personal respect or knowledge."
         ),
         "literature_ref": "Algan et al. (2025) · Goffredo et al. (2022)",
     },
     {
         "id": 726568,
-        "short_title": "US Congress — « Champagne on Wall Street, Main Street gets the bill »",
-        "tag": "Slogan + Appel à l'émotion • Formule virale",
+        "short_title": "US Congress — \"Champagne on Wall Street, Main Street gets the bill\"",
+        "tag": "Slogan + Appeal to emotion • Viral contrast",
         "badge_type": "hot",
         "why_flagged": (
-            "Le passage recourt à un contraste binaire frappant et mémorisable (« champagne corks are popping "
-            "on Wall Street. What about Main Street? Well, Main Street is getting the bill »), typique du "
-            "slogan politique couplé à un appel à l'indignation sociale (appel à l'émotion)."
+            "The opening builds a memorable binary contrast (\"champagne corks are popping on Wall Street. "
+            "What about Main Street? Well, Main Street is getting the bill\"), pairing a punchy political "
+            "slogan with an appeal to populist indignation (appeal to emotion)."
         ),
         "why_chamber_boils": (
-            "Heritage & Greatbatch (1986) ont démontré que les formats rhétoriques à contraste binaire "
-            "(« A vs B ») concentrent une part majeure des applaudissements parlementaires. Dans nos données, "
-            "la catégorie Slogan affiche la plus forte hausse ponctuelle du taux de réaction explicite "
-            "(+2,29 pp) et a quasi triplé entre 1988–1999 (0,5 %) et 2017–2026 (1,4 %) sous l'effet de la médiatisation."
+            "Heritage & Greatbatch (1986) showed that binary contrast formats ('A vs B') account for a "
+            "disproportionate share of parliamentary applause. Across our 10,000 speeches, Slogan shows the "
+            "largest point increase in explicit audience reactions (+2.29 pp) and nearly tripled in prevalence "
+            "between 1988–1999 (0.5%) and 2017–2026 (1.4%)."
         ),
         "pre_delivery_tip": (
-            "Compléter l'image rhétorique par l'incidence fiscale chiffrée par décile de revenu afin que "
-            "l'argument reste vérifiable au-delà de la formule choc."
+            "Pair the rhetorical contrast with the CBO/distributional incidence by income decile so the "
+            "argument stands on verifiable figures beyond the soundbite."
         ),
         "literature_ref": "Heritage & Greatbatch (1986) · Osnabrügge et al. (2021)",
     },
     {
         "id": 43864,
-        "short_title": "Assemblée nationale — « L'art de se tirer des balles dans le pied »",
-        "tag": "Slogan / formule choc • Économie",
+        "short_title": "French National Assembly — \"Shooting ourselves in the foot\"",
+        "tag": "Slogan • Economic policy",
         "badge_type": "category",
         "why_flagged": (
-            "Sur un sujet technique (fiscalité PME/ETI et réglementation européenne des aides d'État), "
-            "la conclusion bascule dans une formule toute faite à fort impact exclamatif (« un pays qui a "
-            "l'art de se tirer des balles dans le pied ! ») qui court-circuite l'analyse réglementaire."
+            "On a technical SME tax and EU state-aid issue, the speech pivots to an exclamatory stock phrase "
+            "(« Voilà l'exemple même d'un pays qui a l'art de se tirer des balles dans le pied ! ») that "
+            "short-circuits the regulatory trade-off."
         ),
         "why_chamber_boils": (
-            "La présence d'un point d'exclamation et d'une métaphore caricaturale fait passer la chaleur "
-            "à +0,45 (+1,78 SD) alors que le thème fiscal est habituellement plus froid. Le slogan simplifie "
-            "un arbitrage juridique complexe en auto-sabotage évident, suscitant adhésion bruyante d'un côté "
-            "et agacement de l'autre."
+            "The exclamation mark and vivid self-sabotage metaphor lift emotional heat to +0.45 (+1.78 SD) "
+            "on an otherwise technical fiscal topic, turning a legal compliance question into an applause-seeking "
+            "punchline."
         ),
         "pre_delivery_tip": (
-            "Préciser le mécanisme exact de blocage (seuils de notification européenne) pour obtenir une "
-            "réponse technique du ministre plutôt qu'un échange de petites phrases."
+            "Specify the exact EU state-aid notification threshold at stake to elicit a concrete regulatory "
+            "answer from the Minister rather than a clash of slogans."
         ),
         "literature_ref": "Heritage & Greatbatch (1986) · Goffredo et al. (2022)",
     },
     {
         "id": 210583,
-        "short_title": "Assemblée nationale — « Cessez de dire que c'est la faute aux 35 heures »",
-        "tag": "Fausse cause • Raccourci causal",
+        "short_title": "French National Assembly — \"Stop blaming the 35-hour week\"",
+        "tag": "False cause • Causal shortcut",
         "badge_type": "category",
         "why_flagged": (
-            "Le passage rejette une explication monocausale pour lui en substituer immédiatement une autre "
-            "tout aussi simplificatrice (« si on avait embauché, on n'aurait pas eu de problème »), typique "
-            "de la fausse cause / réduction causale."
+            "The passage dismisses one monocausal claim only to replace it with an equally simplified "
+            "single-cause assertion (« si on avait embauché, on n'aurait pas eu de problème »), a classic "
+            "false-cause reduction."
         ),
         "why_chamber_boils": (
-            "L'effet thermique reste modéré (+0,35, soit +1,45 SD) comparé à l'ad hominem, et dans nos "
-            "régressions la fausse cause ne déclenche pas d'explosion d'interruptions (−1,16 pp). Le discours "
-            "irrite surtout par son raccourci logique, mais reste sur le terrain des politiques publiques "
-            "plutôt que de l'attaque personnelle."
+            "Emotional heat remains moderate (+0.35, +1.45 SD) compared with ad hominem, and in our regressions "
+            "false cause does not trigger chamber eruptions (−1.16 pp on interruptions). It frustrates listeners "
+            "through oversimplification while staying on policy terrain."
         ),
         "pre_delivery_tip": (
-            "Reconnaître le caractère multifactoriel du problème (organisation, effectifs, financement) "
-            "avant de mettre en avant le levier prioritaire défendu."
+            "Acknowledge multiple contributing factors (staffing, scheduling, funding) before arguing why "
+            "recruitment is the primary bottleneck."
         ),
         "literature_ref": "Goffredo et al. (2022)",
     },
     {
         "id": 326367,
-        "short_title": "Sénat — « D'un café à un voyage aux Seychelles ! »",
-        "tag": "Pente glissante • Dérapage supposé",
+        "short_title": "French Senate — \"From a coffee to a trip to the Seychelles!\"",
+        "tag": "Slippery slope • Escalating chain",
         "badge_type": "category",
         "why_flagged": (
-            "L'argument enchaîne trois étapes escalatoires sans preuve de causalité nécessaire (« commencer "
-            "par un café, poursuivre par une caisse de champagne et finir par un voyage aux Seychelles ! ») "
-            "pour discréditer un amendement dès le premier pas."
+            "The speaker chains three escalating steps without proving inevitability (« commencer par un café, "
+            "poursuivre par une caisse de champagne et finir par un voyage aux Seychelles ! ») to dismiss a "
+            "small amendment at the first step."
         ),
         "why_chamber_boils": (
-            "Parmi les 6 catégories de Goffredo et al. (2022), la pente glissante est celle dont l'effet "
-            "contrôlé sur la chaleur est le plus modéré (+0,52 SD) et sans hausse significative des "
-            "interruptions (−0,14 pp). L'image exagérée fait sourire ou agace ponctuellement, mais reste "
-            "moins inflammable qu'une attaque ad hominem."
+            "Among the six Goffredo et al. (2022) categories, slippery slope has the smallest controlled "
+            "association with emotional heat (+0.52 SD) and no significant lift in interruptions (−0.14 pp): "
+            "the exaggerated image provokes wry reaction rather than chamber disruption."
         ),
         "pre_delivery_tip": (
-            "Pointer précisément le seuil ou la faille juridique dans l'amendement (absence de plafond "
-            "ou de contrôle) au lieu d'invoquer un scénario extrême hypothétique."
+            "Identify the specific legal cap or disclosure threshold missing from the amendment instead of "
+            "invoking an extreme hypothetical endpoint."
         ),
         "literature_ref": "Goffredo et al. (2022)",
     },
     {
         "id": 699342,
-        "short_title": "US Congress — « Follow the rules of the Senate » (Contrôle négatif)",
-        "tag": "Contrôle négatif • Appel à l'autorité calme",
+        "short_title": "US Congress — \"Follow the rules of the Senate\" (Negative control)",
+        "tag": "Negative control • Calm appeal to authority",
         "badge_type": "control_neg",
         "why_flagged": (
-            "Le discours s'appuie sur le règlement institutionnel comme argument d'autorité clôturant la "
-            "discussion (« The logical thing to do is follow the rules of the Senate. The rules of the Senate "
-            "are very clear ») plutôt que de répondre au fond de l'amendement."
+            "The argument invokes institutional procedure as a conversation-closing authority (\"The logical "
+            "thing to do is follow the rules of the Senate. The rules of the Senate are very clear\") rather "
+            "than addressing the substance of the amendment."
         ),
         "why_chamber_boils": (
-            "C'est notre **contrôle négatif** du White Book : contrairement à l'ad hominem ou au slogan, "
-            "l'appel à l'autorité affiche une chaleur très faible (heat = +0,10) et est associé dans nos "
-            "régressions à une **baisse significative** des interruptions (−0,99 pp, p = 0,003). Invoquer "
-            "une règle ou une instance légitime tend à refroidir la séance plutôt qu'à l'enflammer."
+            "This illustrates our **negative control** from the White Book: unlike ad hominem or slogans, "
+            "appeal to authority stays cool (heat = +0.10) and is associated with a **significant drop** in "
+            "interruptions (−0.99 pp, p = 0.003). Citing rules or institutions cools the floor down."
         ),
         "pre_delivery_tip": (
-            "Utile pour apaiser la procédure ; pour convaincre sur le fond, associer le rappel du règlement "
-            "aux données factuelles attendues sur l'impact du texte."
+            "Effective for de-escalating procedure; pair the procedural point with the empirical evidence "
+            "needed on the bill's economic impact."
         ),
-        "literature_ref": "White Book — Contrôle négatif (Section 3)",
+        "literature_ref": "White Book — Negative control (Section 3)",
     },
     {
         "id": 117837,
-        "short_title": "Assemblée nationale — Indignation sur la santé SANS sophisme",
-        "tag": "Contraste clé • Sujet chaud, 0 sophisme",
+        "short_title": "French National Assembly — Passionate public-health speech, ZERO fallacies",
+        "tag": "Key contrast • Hot topic, non-fallacious",
         "badge_type": "clean_hot",
         "why_flagged": (
-            "Aucun sophisme détecté (`fallacieux = False`). L'oratrice exprime une forte indignation "
-            "(« Moi, je suis outrée... ») sur un sujet grave de santé publique (maladie, malbouffe), tout "
-            "en appelant explicitement à dépasser les clivages partisans et à s'appuyer sur les études disponibles."
+            "No fallacious reasoning flagged (`fallacieux = False`). The speaker voices strong indignation "
+            "(« Moi, je suis outrée... ») about serious public-health issues (illness, junk food), while "
+            "explicitly calling to set partisan labels aside and act on existing scientific studies."
         ),
         "why_chamber_boils": (
-            "Cet exemple illustre la valeur sociétale centrale du White Book : **séparer un discours chaud "
-            "parce que le sujet est grave et engagé d'un discours chaud parce qu'il manipule ou attaque**. "
-            "La chaleur est aussi élevée que nos exemples les plus virulents (heat = +0,75, +2,79 SD), mais "
-            "elle provient de l'urgence du sujet et d'un appel factuel aux études — pas d'un raisonnement fallacieux."
+            "This speech demonstrates the White Book's core societal value: **separating a speech that is "
+            "heated because the subject matters from one that is heated because of how it argues**. Its heat "
+            "matches our most combative examples (heat = +0.75, +2.79 SD), yet it stems from civic urgency "
+            "and evidence — not from personal attacks or rhetorical distortion."
         ),
         "pre_delivery_tip": (
-            "Exemple de prise de parole passionnée mais démocratiquement saine : l'émotion porte l'urgence "
-            "d'un constat de terrain sans attaquer l'intégrité des collègues ni caricaturer leurs positions."
+            "A model of passionate yet democratically constructive debate: emotion conveys urgency on the "
+            "substance without impugning colleagues' integrity or caricaturing their views."
         ),
-        "literature_ref": "White Book — Valeur sociétale (Section 4)",
+        "literature_ref": "White Book — Societal value (Section 4)",
     },
 ]
 
@@ -650,6 +644,79 @@ def build_curated_examples(df: pd.DataFrame) -> list[dict[str, Any]]:
     return examples
 
 
+# Exact priority order matching the R ggplot2 Valence x Arousal scatter plot (English labels)
+R_PRIORITY: list[tuple[str, str]] = [
+    ("fallacy_appel_autorite", "Appeal to authority"),
+    ("fallacy_fausse_cause", "False cause"),
+    ("fallacy_appel_popularite", "Appeal to popularity"),
+    ("fallacy_faux_dilemme", "False dilemma"),
+    ("fallacy_slogan", "Slogan"),
+    ("fallacy_pente_glissante", "Slippery slope"),
+    ("fallacy_tu_quoque", "Tu quoque / Whataboutism"),
+    ("fallacy_generalisation_hative", "Hasty generalisation"),
+    ("fallacy_homme_de_paille", "Straw man"),
+    ("fallacy_appel_emotion", "Appeal to emotion"),
+    ("fallacy_ad_hominem", "Ad hominem"),
+]
+
+R_CATEGORIES: list[str] = [
+    "Non-fallacious",
+    "Appeal to authority",
+    "False cause",
+    "Appeal to popularity",
+    "False dilemma",
+    "Slogan",
+    "Slippery slope",
+    "Tu quoque / Whataboutism",
+    "Hasty generalisation",
+    "Straw man",
+    "Other fallacy",
+    "Appeal to emotion",
+    "Ad hominem",
+]
+
+
+def build_va_timeline(df: pd.DataFrame) -> dict[str, Any]:
+    """Export compact per-speech (est_V, est_A, year, parliament, category) data for the live slider."""
+    cat_label = pd.Series("Other fallacy", index=df.index, dtype=object)
+    for col, lbl in reversed(R_PRIORITY):
+        cat_label.loc[df[col].astype(bool)] = lbl
+    cat_label.loc[~df["fallacieux"].astype(bool)] = "Non-fallacious"
+
+    cat_to_idx = {lbl: i for i, lbl in enumerate(R_CATEGORIES)}
+    parl_to_idx = {p: i for i, p in enumerate(PARLIAMENTS)}
+
+    years = pd.to_datetime(df["date"], errors="coerce").dt.year.fillna(0).astype(int)
+    rng = np.random.default_rng(42)
+    v_jit = np.clip(df["est_V"].astype(float).to_numpy() + rng.uniform(-0.012, 0.012, size=len(df)), 0.0, 1.0)
+    a_jit = np.clip(df["est_A"].astype(float).to_numpy() + rng.uniform(-0.012, 0.012, size=len(df)), 0.0, 1.0)
+    heat_arr = df["heat"].astype(float).to_numpy()
+    parl_arr = df["source"].map(parl_to_idx).fillna(0).astype(int).to_numpy()
+    cat_arr = cat_label.map(cat_to_idx).astype(int).to_numpy()
+    year_arr = years.to_numpy()
+
+    # Compact array-of-tuples: [v_jit, a_jit, year, parl_idx, cat_idx, heat]
+    points = [
+        [
+            round(float(v_jit[i]), 3),
+            round(float(a_jit[i]), 3),
+            int(year_arr[i]),
+            int(parl_arr[i]),
+            int(cat_arr[i]),
+            round(float(heat_arr[i]), 2),
+        ]
+        for i in range(len(df))
+    ]
+    valid_years = sorted(int(y) for y in set(year_arr) if y > 0)
+    return {
+        "categories": R_CATEGORIES,
+        "parliaments": PARLIAMENTS,
+        "min_year": valid_years[0],
+        "max_year": valid_years[-1],
+        "points": points,
+    }
+
+
 def main() -> int:
     if DEFAULT_OUTCOMES_CSV.exists():
         df = pd.read_csv(DEFAULT_OUTCOMES_CSV)
@@ -659,7 +726,7 @@ def main() -> int:
 
     DEMO_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    print("[1/2] Training & exporting compact browser model -> demo/data/web_model.json ...")
+    print("[1/3] Training & exporting compact browser model -> demo/data/web_model.json ...")
     web_model = build_web_model(df, max_features=4000)
     model_path = DEMO_DATA_DIR / "web_model.json"
     model_path.write_text(json.dumps(web_model, separators=(",", ":")), encoding="utf-8")
@@ -670,11 +737,17 @@ def main() -> int:
         f"(Spearman={web_model['regression_models']['heat']['test_metrics']['spearman']})"
     )
 
-    print("[2/2] Exporting 10 curated examples with full task2_model.joblib predictions -> demo/data/examples.json ...")
+    print("[2/3] Exporting 10 curated examples with full task2_model.joblib predictions -> demo/data/examples.json ...")
     examples = build_curated_examples(df)
     ex_path = DEMO_DATA_DIR / "examples.json"
     ex_path.write_text(json.dumps(examples, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"[ok] Saved {ex_path} ({ex_path.stat().st_size / 1e3:.1f} KB, {len(examples)} examples)")
+
+    print("[3/3] Exporting temporal Valence x Arousal points -> demo/data/va_timeline.json ...")
+    timeline = build_va_timeline(df)
+    tl_path = DEMO_DATA_DIR / "va_timeline.json"
+    tl_path.write_text(json.dumps(timeline, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
+    print(f"[ok] Saved {tl_path} ({tl_path.stat().st_size / 1e3:.1f} KB, {len(timeline['points'])} points)")
     return 0
 
 

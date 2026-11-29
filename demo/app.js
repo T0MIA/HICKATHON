@@ -1,4 +1,4 @@
-/* Hemicycle Heat — Client-side parliamentary fallacy & heat analyzer
+/* Chamber Heat — Client-side parliamentary fallacy & emotional heat analyzer
  * Runs real trained weights from src/task2_fall (demo/data/web_model.json)
  * plus curated database examples with full task2_model.joblib predictions
  * and domain-grounded explanations (demo/data/examples.json).
@@ -10,150 +10,150 @@ const CATEGORY_META = {
     color: "#E41A1C",
     markClass: "",
     core: true,
-    heatBeta: "+1,38 SD",
-    interrBeta: "+1,12 pp",
+    heatBeta: "+1.38 SD",
+    interrBeta: "+1.12 pp",
     mechanism:
-      "attaque personnelle, procès d'intention ou mise en cause de la bonne foi de l'adversaire plutôt que de ses arguments",
+      "personal attacks, impugning opponents' motives, or questioning their good faith rather than addressing policy substance",
     audienceEffect:
-      "C'est le premier déclencheur de chaleur émotionnelle de notre corpus (+1,38 SD après contrôles) et un facteur direct d'interruptions (+1,12 pp) : l'attaque frontale pousse l'adversaire sur la défensive et mobilise bruyamment son propre camp.",
+      "The strongest driver of emotional heat in our corpus (+1.38 SD after controls) and a direct trigger of interruptions (+1.12 pp): personal attacks put opponents on the defensive while rallying one's own benches.",
     tip:
-      "Recentrer la critique sur les effets mesurables du texte ou du dispositif débattu plutôt que sur les intentions ou la crédibilité personnelle des collègues.",
+      "Refocus the critique on measurable effects of the bill rather than questioning colleagues' motives or integrity.",
   },
   fallacy_appel_emotion: {
-    label: "Appel à l'émotion",
+    label: "Appeal to emotion",
     color: "#FF7F00",
     markClass: "cat-emotion",
     core: true,
-    heatBeta: "+1,02 SD",
-    interrBeta: "+0,07 pp",
+    heatBeta: "+1.02 SD",
+    interrBeta: "+0.07 pp",
     mechanism:
-      "dramatisation affective (peur, indignation, tragédie) prenant le pas sur l'argumentation factuelle",
+      "affective dramatisation (fear, outrage, tragedy) substituting for substantive evidence",
     audienceEffect:
-      "Contrôle positif de notre étude (+1,02 SD de chaleur émotionnelle) : comme le montrent Osnabrügge et al. (2021), la rhétorique émotive est mobilisée stratégiquement pour capter l'attention de la salle et de l'audience médiatique.",
+      "Positive control in our study (+1.02 SD emotional heat): consistent with Osnabrügge et al. (2021), emotive rhetoric is deployed strategically to mobilize the floor and external audiences.",
     tip:
-      "Conserver la légitimité du constat humain tout en l'adossant à un chiffrage vérifiable ou une proposition d'amendement concrète.",
+      "Keep the legitimate human stakes while grounding them in verifiable figures or a concrete legislative amendment.",
   },
   fallacy_slogan: {
-    label: "Slogan / formule choc",
+    label: "Slogan",
     color: "#BE185D",
     markClass: "cat-slogan",
     core: true,
-    heatBeta: "+0,80 SD",
-    interrBeta: "+2,29 pp",
+    heatBeta: "+0.80 SD",
+    interrBeta: "+2.29 pp",
     mechanism:
-      "formule toute faite, contraste binaire ou injonction mobilisatrice court-circuitant la nuance",
+      "catchy stock phrases, binary contrasts, or punchlines that bypass nuanced trade-offs",
     audienceEffect:
-      "Dans nos régressions, le slogan est associé à la plus forte hausse ponctuelle de réactions explicites (+2,29 pp) et a quasi triplé depuis 2000 : Heritage & Greatbatch (1986) montrent que ces formats brefs déclenchent mécaniquement les applaudissements.",
+      "Shows the largest point lift in explicit chamber reactions (+2.29 pp) and nearly tripled in frequency since 2000: Heritage & Greatbatch (1986) show such formats systematically cue applause.",
     tip:
-      "Compléter la formule d'accroche par le raisonnement causal ou budgétaire qui la justifie.",
+      "Pair the memorable contrast with the empirical or budgetary mechanism supporting the claim.",
   },
   fallacy_fausse_cause: {
-    label: "Fausse cause",
+    label: "False cause",
     color: "#66A61E",
     markClass: "",
     core: true,
-    heatBeta: "+0,64 SD",
-    interrBeta: "−1,16 pp",
+    heatBeta: "+0.64 SD",
+    interrBeta: "−1.16 pp",
     mechanism:
-      "raccourci causal attribuant un phénomène complexe à une unique cause sans démonstration",
+      "causal shortcut attributing a complex outcome to a single factor without supporting proof",
     audienceEffect:
-      "Élève la chaleur (+0,64 SD) par la simplification polémique, mais reste sur le terrain des politiques publiques et déclenche moins de chahut immédiat que l'ad hominem.",
+      "Raises emotional heat (+0.64 SD) through polemical simplification, yet stays on policy terrain and triggers fewer chamber disruptions than ad hominem.",
     tip:
-      "Expliciter le mécanisme de causalité et reconnaître les facteurs confondants avant de défendre votre levier principal.",
+      "Spell out the causal chain and acknowledge confounding factors before arguing for your priority lever.",
   },
   fallacy_pente_glissante: {
-    label: "Pente glissante",
+    label: "Slippery slope",
     color: "#A65628",
     markClass: "",
     core: true,
-    heatBeta: "+0,52 SD",
-    interrBeta: "−0,14 pp",
+    heatBeta: "+0.52 SD",
+    interrBeta: "−0.14 pp",
     mechanism:
-      "enchaînement catastrophiste supposant qu'une mesure entraînera inévitablement des dérives extrêmes",
+      "catastrophising chain claiming a modest step will inevitably trigger extreme consequences",
     audienceEffect:
-      "L'effet sur la chaleur reste significatif (+0,52 SD), mais c'est la catégorie de Goffredo et al. la moins inflammable sur les interruptions : l'extrapolation agace davantage qu'elle ne bloque la séance.",
+      "Carries the most moderate controlled heat effect (+0.52 SD) among Goffredo's six categories and no significant rise in interruptions (−0.14 pp).",
     tip:
-      "Pointer le garde-fou juridique précis qui manque dans l'article débattu plutôt que d'invoquer un scénario extrême hypothétique.",
+      "Identify the specific legal safeguard missing from the clause instead of invoking an extreme hypothetical scenario.",
   },
   fallacy_appel_autorite: {
-    label: "Appel à l'autorité",
+    label: "Appeal to authority",
     color: "#0F766E",
     markClass: "cat-control",
     core: true,
-    heatBeta: "+0,77 SD",
-    interrBeta: "−0,99 pp",
+    heatBeta: "+0.77 SD",
+    interrBeta: "−0.99 pp",
     mechanism:
-      "invocation d'une autorité, d'une règle ou d'une institution pour clore le débat sans démontrer le fond",
+      "invoking institutional authority, rules, or status to close debate rather than arguing the merits",
     audienceEffect:
-      "Contrôle négatif de notre étude : contrairement à l'ad hominem ou au slogan, l'appel à l'autorité est associé à une baisse significative des interruptions (−0,99 pp, p = 0,003). Il refroidit plutôt le débat.",
+      "Negative control in our study: unlike ad hominem or slogans, appeal to authority is associated with a significant drop in interruptions (−0.99 pp, p = 0.003), tending to cool the floor down.",
     tip:
-      "Citer les éléments précis de l'expertise ou du règlement invoqué pour nourrir le fond de la délibération.",
+      "Cite the specific findings or legal criteria of the authority invoked so the chamber can debate the substance.",
   },
   fallacy_homme_de_paille: {
-    label: "Homme de paille",
+    label: "Straw man",
     color: "#984EA3",
     markClass: "",
     core: false,
-    mechanism: "caricature ou déformation de la position de l'adversaire pour la réfuter plus facilement",
+    mechanism: "distorting or caricaturing an opponent's position to make it easier to attack",
   },
   fallacy_generalisation_hative: {
-    label: "Généralisation hâtive",
+    label: "Hasty generalisation",
     color: "#377EB8",
     markClass: "",
     core: false,
-    mechanism: "extrapolation d'un cas isolé ou d'une anecdote à toute une catégorie ou politique",
+    mechanism: "extrapolating from an isolated case or anecdote to an entire policy or group",
   },
   fallacy_tu_quoque: {
-    label: "Tu quoque / Hypocrisie",
+    label: "Tu quoque / Hypocrisy",
     color: "#4DAF4A",
     markClass: "",
     core: false,
-    mechanism: "rejet d'un argument en accusant l'interlocuteur d'incohérence ou d'hypocrisie passée",
+    mechanism: "dismissing an argument by accusing the speaker of past inconsistency or hypocrisy",
   },
   fallacy_faux_dilemme: {
-    label: "Faux dilemme",
+    label: "False dilemma",
     color: "#1B9E77",
     markClass: "",
     core: false,
-    mechanism: "réduction artificielle du débat à deux options extrêmes en occultant les alternatives",
+    mechanism: "artificially reducing debate to two extreme options while hiding viable alternatives",
   },
   fallacy_appel_popularite: {
-    label: "Appel à la popularité",
+    label: "Appeal to popularity",
     color: "#E6AB02",
     markClass: "",
     core: false,
-    mechanism: "invocation d'un consensus supposé (« tous les Français savent... ») en guise de preuve",
+    mechanism: "invoking assumed public consensus (\"everyone knows...\") in place of evidence",
   },
   fallacy_autre: {
-    label: "Autre sophisme",
+    label: "Other fallacy",
     color: "#555555",
     markClass: "",
     core: false,
-    mechanism: "procédé rhétorique contestable (ironie mordante, diversion ou glissement de sujet)",
+    mechanism: "questionable rhetorical move (biting sarcasm, diversion, or moving the goalposts)",
   },
 };
 
 const PARL_NAMES = {
-  assemblee: "Assemblée nationale (FR)",
-  senat: "Sénat (FR)",
-  uk_commons: "House of Commons (UK)",
-  us_congress: "US Congress (US)",
+  assemblee: "French National Assembly",
+  senat: "French Senate",
+  uk_commons: "UK House of Commons",
+  us_congress: "US Congress",
 };
 
 const PRESETS = {
   hot: {
-    source: "assemblee",
+    source: "uk_commons",
     text:
-      "Monsieur le ministre, cela suffit ! Votre seul objectif avec ce texte est d'écraser les familles modestes et de détruire nos services publics. " +
-      "Comment pouvez-vous oser nous donner des leçons de responsabilité alors que votre propre politique est un échec catastrophique depuis trois ans ? " +
-      "Si nous votons cet article aujourd'hui, demain ce seront nos hôpitaux et nos écoles qui disparaîtront !",
+      "Mr. Speaker, enough is enough! Your only goal with this disastrous bill is to crush working families and destroy our public services. " +
+      "Why would anyone believe a single word from Ministers who have broken every promise they made over the last three years? " +
+      "If this House votes for this measure today, tomorrow our hospitals and schools will be dismantled!",
   },
   calm: {
     source: "senat",
     text:
-      "Monsieur le président, madame la ministre, cet amendement propose d'évaluer chaque année l'impact budgétaire du dispositif dans les territoires ruraux. " +
-      "Les auditions conduites par la commission montrent que le taux de recours varie fortement selon la taille des communes. " +
-      "Un rapport d'évaluation remis au Parlement avant le prochain projet de loi de finances permettra d'ajuster les critères d'éligibilité sur la base de données partagées.",
+      "Mr. Speaker, this amendment proposes an annual independent assessment of the fiscal impact of the programme in rural municipalities. " +
+      "Committee hearings showed that take-up rates vary substantially depending on local administrative capacity. " +
+      "Publishing standardized evaluation metrics ahead of next year's budget will allow the House to adjust eligibility criteria on shared evidence.",
   },
 };
 
@@ -170,9 +170,30 @@ const SLOGAN_RE = /\b(enough is enough|ca suffit|il faut|we must|wake up|reveill
 let webModel = null;
 let vocabMap = null;
 let examplesData = [];
+let vaTimeline = null;
 let activeExample = null;
 let activeFilter = "all";
 let lastResult = null;
+
+// Temporal VA explorer state
+const VA_PALETTE_LIST = [
+  "#CFCFCF", // 0 Non-fallacious
+  "#00BFC4", // 1 Appeal to authority
+  "#66A61E", // 2 False cause
+  "#E6AB02", // 3 Appeal to popularity
+  "#1B9E77", // 4 False dilemma
+  "#F781BF", // 5 Slogan
+  "#A65628", // 6 Slippery slope
+  "#4DAF4A", // 7 Tu quoque / Whataboutism
+  "#377EB8", // 8 Hasty generalisation
+  "#984EA3", // 9 Straw man
+  "#444444", // 10 Other fallacy
+  "#FF7F00", // 11 Appeal to emotion
+  "#E41A1C", // 12 Ad hominem
+];
+let vaSelectedCat = null; // null = all categories
+let vaPlayTimer = null;
+let vaVisibleForeground = []; // [{x, y, pt}] for hover tooltip
 
 // DOM refs
 const el = {
@@ -207,6 +228,18 @@ const el = {
   toggleExtended: document.getElementById("toggleExtended"),
   wbHeatChart: document.getElementById("wbHeatChart"),
   wbInterrChart: document.getElementById("wbInterrChart"),
+  vaCanvas: document.getElementById("vaCanvas"),
+  vaTooltip: document.getElementById("vaTooltip"),
+  vaYearSlider: document.getElementById("vaYearSlider"),
+  vaYearBadge: document.getElementById("vaYearBadge"),
+  vaPlayBtn: document.getElementById("vaPlayBtn"),
+  vaWindowSelect: document.getElementById("vaWindowSelect"),
+  vaParlSelect: document.getElementById("vaParlSelect"),
+  vaLegendList: document.getElementById("vaLegendList"),
+  vaResetCatBtn: document.getElementById("vaResetCatBtn"),
+  vaCountVal: document.getElementById("vaCountVal"),
+  vaRateVal: document.getElementById("vaRateVal"),
+  vaHeatVal: document.getElementById("vaHeatVal"),
 };
 
 function stripAccents(str) {
@@ -379,7 +412,6 @@ function runBrowserInference(text, parliament) {
   // Sentence-level passage localization
   const sentences = splitSentences(text);
   let bestSentence = null;
-  let bestScore = -Infinity;
   let bestDominantCat = "fallacy_ad_hominem";
 
   if (sentences.length > 0) {
@@ -399,7 +431,6 @@ function runBrowserInference(text, parliament) {
     });
     scored.sort((a, b) => b.pFall - a.pFall);
     bestSentence = scored[0].text;
-    bestScore = scored[0].pFall;
     bestDominantCat = scored[0].topCat;
   }
 
@@ -423,7 +454,6 @@ function runBrowserInference(text, parliament) {
     predReaction,
     rawStats: feat.rawStats,
     bestSentence,
-    triggerTerms,
   });
 
   const elapsedMs = performance.now() - t0;
@@ -459,42 +489,41 @@ function buildDynamicInterpretation({
   predReaction,
   rawStats,
   bestSentence,
-  triggerTerms,
 }) {
   const domMeta = CATEGORY_META[dominantCat] || CATEGORY_META.fallacy_ad_hominem;
   const signals = [];
   if (rawStats.secondPersCount >= 2) {
-    signals.push(`adresse directe en 2e personne (${rawStats.secondPersCount} occurrences « vous/you »)`);
+    signals.push(`direct second-person address (${rawStats.secondPersCount} "you/vous" cues)`);
   }
   if (rawStats.excl > 0) {
-    signals.push(`ponctuation exclamative (${rawStats.excl} « ! »)`);
+    signals.push(`exclamatory punctuation (${rawStats.excl} "!")`);
   }
   if (rawStats.confrontCount > 0) {
-    signals.push(`lexique de confrontation (${rawStats.confrontCount} marqueurs)`);
+    signals.push(`confrontational vocabulary (${rawStats.confrontCount} cues)`);
   }
   if (rawStats.emotCount > 0) {
-    signals.push(`vocabulaire dramatique (${rawStats.emotCount} marqueurs)`);
+    signals.push(`dramatic emotional cues (${rawStats.emotCount} matches)`);
   }
   if (rawStats.sloganCount > 0) {
-    signals.push("formule mobilisatrice / injonctive");
+    signals.push("mobilizing / slogan framing");
   }
   const signalText =
     signals.length > 0
-      ? `Signaux linguistiques détectés : ${signals.join(", ")}.`
-      : "Aucun marqueur lexical agressif isolé ; le score provient de la combinaison des n-grammes et de la structure du texte.";
+      ? `Observable linguistic cues: ${signals.join(", ")}.`
+      : "No single aggressive lexical cue dominates; the score reflects combined n-gram and structural patterns.";
 
   if (!fallFlag && fallProba < 0.42) {
     const heatComment =
       predHeatSd >= 1.0
-        ? `La chaleur émotionnelle reste soutenue (${predHeat >= 0 ? "+" : ""}${predHeat.toFixed(2)}, ${predHeatSd >= 0 ? "+" : ""}${predHeatSd.toFixed(2)} SD), ce qui reflète un sujet engagé ou grave plutôt qu'un procédé fallacieux.`
-        : `La chaleur émotionnelle estimée est modérée (${predHeat >= 0 ? "+" : ""}${predHeat.toFixed(2)}, ${predHeatSd >= 0 ? "+" : ""}${predHeatSd.toFixed(2)} SD), dans le registre habituel des interventions argumentées.`;
+        ? `Estimated emotional heat remains elevated (${predHeat >= 0 ? "+" : ""}${predHeat.toFixed(2)}, ${predHeatSd >= 0 ? "+" : ""}${predHeatSd.toFixed(2)} SD), pointing to a serious or passionate topic rather than fallacious reasoning.`
+        : `Estimated emotional heat is moderate (${predHeat >= 0 ? "+" : ""}${predHeat.toFixed(2)}, ${predHeatSd >= 0 ? "+" : ""}${predHeatSd.toFixed(2)} SD), in the typical range for substantive floor debate.`;
     return {
-      sourceLabel: "Interprétation dynamique (modèle CPU navigateur)",
-      whyFlagged: `Aucun raisonnement potentiellement fallacieux au-dessus du seuil d'alerte (probabilité = ${(fallProba * 100).toFixed(0)} %). ${signalText}`,
-      whyBoils: `${heatComment} Le risque de chahut ou d'interruption estimé reste contenu (audience reaction score = ${predReaction >= 0 ? "+" : ""}${predReaction.toFixed(2)} SD intra-parlement).`,
+      sourceLabel: "Dynamic interpretation (in-browser CPU model)",
+      whyFlagged: `No potentially fallacious reasoning crossed the alert threshold (probability = ${(fallProba * 100).toFixed(0)}%). ${signalText}`,
+      whyBoils: `${heatComment} Predicted disruption / audience-reaction risk stays contained (audience reaction score = ${predReaction >= 0 ? "+" : ""}${predReaction.toFixed(2)} SD within chamber).`,
       tip:
-        "Le propos reste centré sur le fond sans attaque ad hominem ni caricature manifeste : bonne base pour un débat parlementaire constructif.",
-      refs: "Modèle texte-natif src/task2_fall (ROC-AUC 0,873) · White Book Groupe 33",
+        "The speech stays focused on substance without personal attacks or caricature — a strong basis for constructive parliamentary deliberation.",
+      refs: "Text-native src/task2_fall model (ROC-AUC 0.873) · White Book Group 33",
     };
   }
 
@@ -502,20 +531,20 @@ function buildDynamicInterpretation({
     .slice(0, 3)
     .map((k) => CATEGORY_META[k]?.label || k)
     .join(", ");
-  const snippet = bestSentence ? `« ${bestSentence.slice(0, 150)}${bestSentence.length > 150 ? "…" : ""} »` : "le passage surligné";
+  const snippet = bestSentence ? `"${bestSentence.slice(0, 150)}${bestSentence.length > 150 ? "…" : ""}"` : "the highlighted passage";
 
   return {
-    sourceLabel: "Interprétation dynamique (modèle CPU navigateur)",
+    sourceLabel: "Dynamic interpretation (in-browser CPU model)",
     whyFlagged:
-      `Catégorie(s) principale(s) détectée(s) : ${activeNames}. Le modèle repère en priorité ${snippet} ` +
-      `car il présente les traits typiques de ${domMeta.label.toLowerCase()} (${domMeta.mechanism}). ${signalText}`,
+      `Primary category(ies) flagged: ${activeNames}. The model singles out ${snippet} ` +
+      `because it exhibits hallmark patterns of ${domMeta.label.toLowerCase()} (${domMeta.mechanism}). ${signalText}`,
     whyBoils:
-      `${domMeta.audienceEffect || "Ce type de procédé rhétorique tend à polariser l'hémicycle et à élever la tension du débat."} ` +
-      `Sur ce texte, la chaleur estimée atteint ${predHeat >= 0 ? "+" : ""}${predHeat.toFixed(2)} (${predHeatSd >= 0 ? "+" : ""}${predHeatSd.toFixed(2)} SD) ` +
-      `et le score de réaction d'audience est de ${predReaction >= 0 ? "+" : ""}${predReaction.toFixed(2)} SD par rapport à la moyenne de la chambre.`,
+      `${domMeta.audienceEffect || "This rhetorical move tends to polarize the floor and heighten chamber tension."} ` +
+      `On this draft, predicted emotional heat reaches ${predHeat >= 0 ? "+" : ""}${predHeat.toFixed(2)} (${predHeatSd >= 0 ? "+" : ""}${predHeatSd.toFixed(2)} SD) ` +
+      `and the audience-reaction score is ${predReaction >= 0 ? "+" : ""}${predReaction.toFixed(2)} SD relative to the chamber baseline.`,
     tip:
       domMeta.tip ||
-      "Appuyer la critique sur des faits ou effets mesurables du texte débattu afin de maintenir le débat sur le fond.",
+      "Ground the critique in verifiable impacts of the bill to keep debate centered on substance.",
     refs: "Goffredo et al. (2022) · Algan et al. (2025) · Jordan et al. (2017) · Osnabrügge et al. (2021)",
   };
 }
@@ -531,7 +560,6 @@ function buildCuratedResult(example) {
     example,
     source: example.source,
     text: example.clean_text,
-    // Combine full 207-feature joblib model probabilities with observed enrichment metadata
     fallacieuxProba: pred.fallacieux_proba,
     fallacieuxFlag: obs.fallacieux,
     fallacieuxThreshold: webModel.binary_models.fallacieux.threshold,
@@ -550,7 +578,7 @@ function buildCuratedResult(example) {
     highlightCategory: dominantCat,
     triggerTerms: [],
     interpretation: {
-      sourceLabel: `Interprétation experte · Discours #${example.id} (${example.date})`,
+      sourceLabel: `Curated interpretation · Speech #${example.id} (${example.date})`,
       whyFlagged: example.interpretation.why_flagged,
       whyBoils: example.interpretation.why_chamber_boils,
       tip: example.interpretation.pre_delivery_tip,
@@ -560,7 +588,6 @@ function buildCuratedResult(example) {
   };
 }
 
-// Render highlighted speech with safe HTML escaping & inline passage mark + stage cues
 function renderHighlightedSpeech(text, passage, categoryKey) {
   const meta = CATEGORY_META[categoryKey] || CATEGORY_META.fallacy_ad_hominem;
   const markClass = meta.markClass || "";
@@ -577,7 +604,6 @@ function renderHighlightedSpeech(text, passage, categoryKey) {
         `<mark class="fallacy-mark ${markClass}">${escapeHtml(match)}<span class="mark-tag ${markClass}">${escapeHtml(meta.label)}</span></mark>` +
         formatStageCues(escapeHtml(after));
     } else {
-      // Case-insensitive / trimmed prefix match fallback
       const needle = passage.slice(0, Math.min(70, passage.length)).toLowerCase();
       const idxLow = text.toLowerCase().indexOf(needle);
       if (idxLow !== -1) {
@@ -609,12 +635,12 @@ function renderResult(res) {
   // Mode badge
   if (res.mode === "curated") {
     el.modeBadge.className = "mode-badge mode-curated";
-    el.modeBadge.textContent = `Base sample_x_test_enriched · Modèle complet (207 features + TF-IDF) · ${PARL_NAMES[res.source]}`;
+    el.modeBadge.textContent = `Dataset sample_x_test_enriched · Full model (207 features + TF-IDF) · ${PARL_NAMES[res.source]}`;
     el.latencyTag.textContent = `id=${res.example.id} · ${res.example.date}`;
   } else {
     el.modeBadge.className = "mode-badge mode-live";
-    el.modeBadge.textContent = `Saisie libre · Modèle CPU navigateur (src/task2_fall) · ${PARL_NAMES[res.source]}`;
-    el.latencyTag.textContent = `Inférence : ${res.latencyMs.toFixed(1)} ms`;
+    el.modeBadge.textContent = `Custom input · In-browser CPU model (src/task2_fall) · ${PARL_NAMES[res.source]}`;
+    el.latencyTag.textContent = `Inference: ${res.latencyMs.toFixed(1)} ms`;
   }
 
   // KPI 1: Fallacy
@@ -623,21 +649,21 @@ function renderResult(res) {
   el.fallacyBar.style.width = `${Math.max(4, pct)}%`;
   if (res.fallacieuxFlag) {
     el.fallacyStatusPill.className = "status-pill pill-danger";
-    el.fallacyStatusPill.textContent = "Signalé";
+    el.fallacyStatusPill.textContent = "Flagged";
     el.fallacyBar.style.backgroundColor = "#c83e3b";
   } else if (res.fallacieuxProba >= 0.35) {
     el.fallacyStatusPill.className = "status-pill pill-warn";
-    el.fallacyStatusPill.textContent = "Modéré";
+    el.fallacyStatusPill.textContent = "Borderline";
     el.fallacyBar.style.backgroundColor = "#d97706";
   } else {
     el.fallacyStatusPill.className = "status-pill pill-safe";
-    el.fallacyStatusPill.textContent = "Non signalé";
+    el.fallacyStatusPill.textContent = "Not flagged";
     el.fallacyBar.style.backgroundColor = "#15803d";
   }
   el.fallacySub.textContent =
     res.mode === "curated"
-      ? `modèle complet (annoté : ${res.example.observed.fallacieux ? "oui" : "non"})`
-      : `seuil F1 : ${Math.round(res.fallacieuxThreshold * 100)}%`;
+      ? `full model (annotated: ${res.example.observed.fallacieux ? "yes" : "no"})`
+      : `F1 threshold: ${Math.round(res.fallacieuxThreshold * 100)}%`;
 
   // KPI 2: Emotional Heat
   const displayHeat = res.mode === "curated" ? res.observedHeat : res.heat;
@@ -645,7 +671,7 @@ function renderResult(res) {
   el.heatVal.textContent = `${displayHeat >= 0 ? "+" : ""}${displayHeat.toFixed(2)}`;
   el.heatSdVal.textContent =
     res.mode === "curated"
-      ? `${displayHeatSd >= 0 ? "+" : ""}${displayHeatSd.toFixed(2)} SD · prédit ${res.heat >= 0 ? "+" : ""}${res.heat.toFixed(2)}`
+      ? `${displayHeatSd >= 0 ? "+" : ""}${displayHeatSd.toFixed(2)} SD · predicted ${res.heat >= 0 ? "+" : ""}${res.heat.toFixed(2)}`
       : `${displayHeatSd >= 0 ? "+" : ""}${displayHeatSd.toFixed(2)} SD (est_A − est_V)`;
 
   const heatPct = Math.max(4, Math.min(100, ((displayHeat + 0.65) / 1.55) * 100));
@@ -653,13 +679,13 @@ function renderResult(res) {
   el.heatBar.style.backgroundColor = "rgba(19, 34, 56, 0.78)";
   if (displayHeatSd >= 1.6) {
     el.heatLevelPill.className = "status-pill pill-danger";
-    el.heatLevelPill.textContent = "Très chaud";
+    el.heatLevelPill.textContent = "Very hot";
   } else if (displayHeatSd >= 0.6) {
     el.heatLevelPill.className = "status-pill pill-warn";
-    el.heatLevelPill.textContent = "Élevé";
+    el.heatLevelPill.textContent = "Elevated";
   } else {
     el.heatLevelPill.className = "status-pill pill-calm";
-    el.heatLevelPill.textContent = "Calme / modéré";
+    el.heatLevelPill.textContent = "Calm / moderate";
   }
 
   // KPI 3: Audience Reaction Score
@@ -668,19 +694,19 @@ function renderResult(res) {
   el.reactionBar.style.width = `${reactPct}%`;
   if (res.observedReactionCue === 1) {
     el.reactionLevelPill.className = "status-pill pill-danger";
-    el.reactionLevelPill.textContent = "Réaction observée";
+    el.reactionLevelPill.textContent = "Observed cue";
     el.reactionBar.style.backgroundColor = "#c83e3b";
-    el.reactionSub.textContent = "cue explicite dans le PV";
+    el.reactionSub.textContent = "explicit cue in minutes";
   } else if (res.reactionScore >= 0.35) {
     el.reactionLevelPill.className = "status-pill pill-warn";
-    el.reactionLevelPill.textContent = "Risque élevé";
+    el.reactionLevelPill.textContent = "Elevated risk";
     el.reactionBar.style.backgroundColor = "#d97706";
-    el.reactionSub.textContent = "au-dessus de la moyenne chambre";
+    el.reactionSub.textContent = "above chamber baseline";
   } else {
     el.reactionLevelPill.className = "status-pill pill-neutral";
-    el.reactionLevelPill.textContent = "Standard";
+    el.reactionLevelPill.textContent = "Baseline";
     el.reactionBar.style.backgroundColor = "#1c3d6e";
-    el.reactionSub.textContent = "standardisé dans la chambre";
+    el.reactionSub.textContent = "standardized within chamber";
   }
 
   // Highlighted passage
@@ -691,14 +717,14 @@ function renderResult(res) {
   );
   el.highlightMeta.textContent = res.highlightedPassage
     ? res.mode === "curated"
-      ? "Passage annoté dans la base"
-      : "Phrase la plus contributive au score"
-    : "Aucun passage suspect au-dessus du seuil";
+      ? "Annotated passage from dataset"
+      : "Highest-contributing sentence"
+    : "No passage above alert threshold";
 
   if (res.triggerTerms && res.triggerTerms.length > 0 && (res.fallacieuxFlag || res.fallacieuxProba >= 0.35)) {
     el.triggerTokensRow.classList.remove("hidden");
     el.triggerTokensRow.innerHTML =
-      `<span>Termes déclencheurs (poids positifs) :</span>` +
+      `<span>Top positive triggers:</span>` +
       res.triggerTerms.map((t) => `<span class="token-pill">${escapeHtml(t.term)}</span>`).join("");
   } else {
     el.triggerTokensRow.classList.add("hidden");
@@ -710,7 +736,7 @@ function renderResult(res) {
   el.interpWhyFlagged.textContent = res.interpretation.whyFlagged;
   el.interpWhyBoils.textContent = res.interpretation.whyBoils;
   el.interpTip.textContent = res.interpretation.tip;
-  el.interpRefs.textContent = `Références : ${res.interpretation.refs}`;
+  el.interpRefs.textContent = `References: ${res.interpretation.refs}`;
 
   // Category breakdown bars
   renderCategoryBars(res);
@@ -743,7 +769,7 @@ function renderCategoryBars(res) {
             <span class="cat-dot" style="background:${meta.color}"></span>
             <span>${escapeHtml(meta.label)}${isObserved ? " ★" : ""}</span>
           </div>
-          <div class="cat-track" title="Probabilité : ${pct}% (seuil : ${thrPct}%)">
+          <div class="cat-track" title="Probability: ${pct}% (threshold: ${thrPct}%)">
             <div class="cat-fill" style="width:${Math.max(2, pct)}%; background:${meta.color}; opacity:${isFlagged ? 0.95 : 0.45}"></div>
             <div class="cat-thr" style="left:${thrPct}%"></div>
           </div>
@@ -803,7 +829,7 @@ function selectCuratedExample(ex) {
 function renderWhiteBookCharts() {
   const effects = webModel.white_book_effects;
 
-  // Panel 1: Heat beta in SD (range -0.1 to +1.7)
+  // Panel 1: Heat beta in SD (range -0.1 to +1.65)
   const hMin = -0.1;
   const hMax = 1.65;
   const toHeatPct = (v) => ((v - hMin) / (hMax - hMin)) * 100;
@@ -818,12 +844,12 @@ function renderWhiteBookCharts() {
         ef.role === "positive_control" ? "pos-ctrl" : ef.role === "negative_control" ? "neg" : "";
       const tag =
         ef.role === "positive_control"
-          ? '<span class="ctrl-tag ctrl-pos">ctrl +</span>'
+          ? '<span class="ctrl-tag ctrl-pos">+ ctrl</span>'
           : ef.role === "negative_control"
-          ? '<span class="ctrl-tag ctrl-neg">ctrl −</span>'
+          ? '<span class="ctrl-tag ctrl-neg">− ctrl</span>'
           : "";
       return `
-        <div class="wb-row ${roleClass}" title="${escapeHtml(ef.label)} : ${ef.heat_beta_sd >= 0 ? "+" : ""}${ef.heat_beta_sd.toFixed(2)} SD [IC 95% ${ef.heat_ci_low.toFixed(2)}, ${ef.heat_ci_high.toFixed(2)}]">
+        <div class="wb-row ${roleClass}" title="${escapeHtml(ef.label)}: ${ef.heat_beta_sd >= 0 ? "+" : ""}${ef.heat_beta_sd.toFixed(2)} SD [95% CI ${ef.heat_ci_low.toFixed(2)}, ${ef.heat_ci_high.toFixed(2)}]">
           <div class="wb-label">${escapeHtml(ef.label)}${tag}</div>
           <div class="wb-axis-wrap">
             <div class="wb-zero-line" style="left:${hZero}%"></div>
@@ -850,7 +876,7 @@ function renderWhiteBookCharts() {
       const roleClass =
         ef.interr_beta_pp < -0.5 ? "neg" : ef.role === "positive_control" ? "pos-ctrl" : "";
       return `
-        <div class="wb-row ${roleClass}" title="${escapeHtml(ef.label)} : ${ef.interr_beta_pp >= 0 ? "+" : ""}${ef.interr_beta_pp.toFixed(2)} pp [IC 95% ${ef.interr_ci_low.toFixed(2)}, ${ef.interr_ci_high.toFixed(2)}]">
+        <div class="wb-row ${roleClass}" title="${escapeHtml(ef.label)}: ${ef.interr_beta_pp >= 0 ? "+" : ""}${ef.interr_beta_pp.toFixed(2)} pp [95% CI ${ef.interr_ci_low.toFixed(2)}, ${ef.interr_ci_high.toFixed(2)}]">
           <div class="wb-label">${escapeHtml(ef.label)}</div>
           <div class="wb-axis-wrap">
             <div class="wb-zero-line" style="left:${iZero}%"></div>
@@ -866,7 +892,7 @@ function renderWhiteBookCharts() {
 
 function updateWordCounter() {
   const words = el.speechInput.value.match(WORD_RE) || [];
-  el.wordCounter.textContent = `${words.length} mot${words.length > 1 ? "s" : ""}`;
+  el.wordCounter.textContent = `${words.length} word${words.length === 1 ? "" : "s"}`;
 }
 
 function handleAnalyze() {
@@ -878,7 +904,6 @@ function handleAnalyze() {
   }
   const parl = el.parliamentSelect.value;
 
-  // If text & parliament still match the selected curated example verbatim, show curated result
   if (activeExample && text === activeExample.clean_text.trim() && parl === activeExample.source) {
     renderResult(buildCuratedResult(activeExample));
     return;
@@ -949,34 +974,346 @@ function bindEvents() {
   el.toggleExtended.addEventListener("change", () => {
     if (lastResult) renderCategoryBars(lastResult);
   });
+
+  // Temporal Valence x Arousal explorer events
+  el.vaYearSlider.addEventListener("input", () => {
+    if (el.vaWindowSelect.value === "all") {
+      el.vaWindowSelect.value = "2";
+    }
+    renderVaTimeline();
+  });
+
+  el.vaWindowSelect.addEventListener("change", () => {
+    if (el.vaWindowSelect.value === "all") stopVaPlay();
+    renderVaTimeline();
+  });
+
+  el.vaParlSelect.addEventListener("change", () => renderVaTimeline());
+
+  el.vaResetCatBtn.addEventListener("click", () => {
+    vaSelectedCat = null;
+    renderVaTimeline();
+  });
+
+  el.vaPlayBtn.addEventListener("click", () => {
+    if (vaPlayTimer) {
+      stopVaPlay();
+    } else {
+      startVaPlay();
+    }
+  });
+
+  el.vaCanvas.addEventListener("mousemove", handleVaHover);
+  el.vaCanvas.addEventListener("mouseleave", () => el.vaTooltip.classList.add("hidden"));
+}
+
+function stopVaPlay() {
+  if (vaPlayTimer) {
+    clearInterval(vaPlayTimer);
+    vaPlayTimer = null;
+  }
+  el.vaPlayBtn.textContent = "▶ Play";
+}
+
+function startVaPlay() {
+  if (!vaTimeline) return;
+  if (el.vaWindowSelect.value === "all") {
+    el.vaWindowSelect.value = "2";
+  }
+  const minY = vaTimeline.min_year;
+  const maxY = vaTimeline.max_year;
+  if (Number(el.vaYearSlider.value) >= maxY) {
+    el.vaYearSlider.value = String(minY);
+  }
+  el.vaPlayBtn.textContent = "⏸ Pause";
+  renderVaTimeline();
+  vaPlayTimer = setInterval(() => {
+    const cur = Number(el.vaYearSlider.value);
+    if (cur >= maxY) {
+      stopVaPlay();
+      return;
+    }
+    el.vaYearSlider.value = String(cur + 1);
+    renderVaTimeline();
+  }, 420);
+}
+
+function renderVaTimeline() {
+  if (!vaTimeline || !el.vaCanvas) return;
+
+  const year = Number(el.vaYearSlider.value);
+  const winMode = el.vaWindowSelect.value;
+  const parlVal = el.vaParlSelect.value;
+  const parlFilterIdx = parlVal === "all" ? -1 : vaTimeline.parliaments.indexOf(parlVal);
+
+  if (winMode === "all") {
+    el.vaYearBadge.textContent = `${vaTimeline.min_year}–${vaTimeline.max_year}`;
+  } else if (winMode === "cumul") {
+    el.vaYearBadge.textContent = `≤ ${year}`;
+  } else if (winMode === "2") {
+    const lo = Math.max(vaTimeline.min_year, year - 2);
+    const hi = Math.min(vaTimeline.max_year, year + 2);
+    el.vaYearBadge.textContent = `${lo}–${hi}`;
+  } else {
+    el.vaYearBadge.textContent = String(year);
+  }
+
+  const bgPts = [];
+  const fgPts = [];
+  const catCounts = new Array(vaTimeline.categories.length).fill(0);
+  let sumHeat = 0;
+  let sumBgV = 0, sumBgA = 0, sumFgV = 0, sumFgA = 0;
+
+  for (const pt of vaTimeline.points) {
+    const [v, a, y, pIdx, cIdx, h] = pt;
+    if (parlFilterIdx !== -1 && pIdx !== parlFilterIdx) continue;
+    if (winMode === "0" && y !== year) continue;
+    if (winMode === "2" && Math.abs(y - year) > 2) continue;
+    if (winMode === "cumul" && y > year) continue;
+
+    catCounts[cIdx]++;
+    sumHeat += h;
+    if (cIdx === 0) {
+      bgPts.push(pt);
+      sumBgV += v;
+      sumBgA += a;
+    } else {
+      fgPts.push(pt);
+      sumFgV += v;
+      sumFgA += a;
+    }
+  }
+
+  const totalN = bgPts.length + fgPts.length;
+  el.vaCountVal.textContent = totalN.toLocaleString("en-US");
+  el.vaRateVal.textContent = totalN > 0 ? `${((100 * fgPts.length) / totalN).toFixed(1)}%` : "—";
+  const meanH = totalN > 0 ? sumHeat / totalN : 0;
+  el.vaHeatVal.textContent = totalN > 0 ? `${meanH >= 0 ? "+" : ""}${meanH.toFixed(3)}` : "—";
+
+  const canvas = el.vaCanvas;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cssW = 780;
+  const cssH = 500;
+  if (canvas.width !== cssW * dpr || canvas.height !== cssH * dpr) {
+    canvas.width = cssW * dpr;
+    canvas.height = cssH * dpr;
+  }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+
+  const padL = 54, padR = 22, padT = 22, padB = 46;
+  const plotW = cssW - padL - padR;
+  const plotH = cssH - padT - padB;
+  const toX = (v) => padL + v * plotW;
+  const toY = (a) => padT + (1 - a) * plotH;
+
+  // Hot upper-left quadrant tint
+  ctx.fillStyle = "rgba(200, 62, 59, 0.035)";
+  ctx.fillRect(toX(0), toY(1), plotW * 0.5, plotH * 0.5);
+
+  // Grid & ticks
+  ctx.strokeStyle = "#e8e5de";
+  ctx.lineWidth = 1;
+  ctx.font = "11px 'JetBrains Mono', monospace";
+  ctx.fillStyle = "#556173";
+  for (let i = 0; i <= 5; i++) {
+    const val = i * 0.2;
+    const gx = toX(val);
+    const gy = toY(val);
+    ctx.beginPath();
+    ctx.moveTo(gx, padT);
+    ctx.lineTo(gx, padT + plotH);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(padL, gy);
+    ctx.lineTo(padL + plotW, gy);
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillText(val.toFixed(1), gx, padT + plotH + 17);
+    ctx.textAlign = "right";
+    ctx.fillText(val.toFixed(1), padL - 8, gy + 4);
+  }
+
+  // Dashed 0.5 reference lines
+  ctx.save();
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = "#9aa3b2";
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(toX(0.5), padT);
+  ctx.lineTo(toX(0.5), padT + plotH);
+  ctx.moveTo(padL, toY(0.5));
+  ctx.lineTo(padL + plotW, toY(0.5));
+  ctx.stroke();
+  ctx.restore();
+
+  // Quadrant label
+  ctx.font = "600 11px Inter, sans-serif";
+  ctx.fillStyle = "rgba(200, 62, 59, 0.55)";
+  ctx.textAlign = "left";
+  ctx.fillText("HOT QUADRANT (low valence · high arousal)", padL + 8, padT + 16);
+
+  // Axis labels
+  ctx.fillStyle = "#132238";
+  ctx.font = "600 12px Inter, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("Estimated Valence (est_V)", padL + plotW / 2, cssH - 10);
+  ctx.save();
+  ctx.translate(16, padT + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.fillText("Estimated Arousal (est_A)", 0, 0);
+  ctx.restore();
+
+  // 1. Background grey non-fallacious points
+  const bgAlpha = winMode === "all" ? 0.22 : 0.32;
+  const bgRadius = winMode === "all" ? 2.1 : 2.8;
+  ctx.fillStyle = vaSelectedCat !== null && vaSelectedCat !== 0 ? "rgba(207,207,207,0.14)" : `rgba(185,185,185,${bgAlpha})`;
+  for (const pt of bgPts) {
+    ctx.beginPath();
+    ctx.arc(toX(pt[0]), toY(pt[1]), bgRadius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 2. Foreground colored fallacious points
+  vaVisibleForeground = [];
+  const fgRadius = winMode === "all" ? 3.2 : 4.6;
+  for (const pt of fgPts) {
+    const cIdx = pt[4];
+    const x = toX(pt[0]);
+    const y = toY(pt[1]);
+    const isDim = vaSelectedCat !== null && vaSelectedCat !== cIdx;
+    ctx.globalAlpha = isDim ? 0.12 : 0.88;
+    ctx.fillStyle = VA_PALETTE_LIST[cIdx] || "#E41A1C";
+    ctx.beginPath();
+    ctx.arc(x, y, isDim ? fgRadius * 0.72 : fgRadius, 0, Math.PI * 2);
+    ctx.fill();
+    if (!isDim) {
+      vaVisibleForeground.push({ x, y, pt });
+    }
+  }
+  ctx.globalAlpha = 1.0;
+
+  // 3. Centroids (grey X for non-fallacious, black X for fallacious)
+  const drawCross = (cx, cy, color) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.moveTo(-6, -6); ctx.lineTo(6, 6);
+    ctx.moveTo(6, -6); ctx.lineTo(-6, 6);
+    ctx.stroke();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(-6, -6); ctx.lineTo(6, 6);
+    ctx.moveTo(6, -6); ctx.lineTo(-6, 6);
+    ctx.stroke();
+    ctx.restore();
+  };
+  if (bgPts.length > 0) drawCross(toX(sumBgV / bgPts.length), toY(sumBgA / bgPts.length), "#555555");
+  if (fgPts.length > 0) drawCross(toX(sumFgV / fgPts.length), toY(sumFgA / fgPts.length), "#111111");
+
+  renderVaLegend(catCounts);
+}
+
+function renderVaLegend(catCounts) {
+  el.vaLegendList.innerHTML = vaTimeline.categories
+    .map((lbl, idx) => {
+      const isAct = vaSelectedCat === idx;
+      const isDim = vaSelectedCat !== null && vaSelectedCat !== idx;
+      return `
+        <button type="button" class="va-leg-item ${isAct ? "active" : ""} ${isDim ? "dimmed" : ""}" data-cat="${idx}">
+          <span class="va-leg-left">
+            <span class="cat-dot" style="background:${VA_PALETTE_LIST[idx]}"></span>
+            <span>${escapeHtml(lbl)}</span>
+          </span>
+          <span class="va-leg-cnt">${catCounts[idx]}</span>
+        </button>
+      `;
+    })
+    .join("");
+
+  el.vaLegendList.querySelectorAll(".va-leg-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.cat);
+      vaSelectedCat = vaSelectedCat === idx ? null : idx;
+      renderVaTimeline();
+    });
+  });
+}
+
+function handleVaHover(evt) {
+  if (!vaTimeline || vaVisibleForeground.length === 0) return;
+  const rect = el.vaCanvas.getBoundingClientRect();
+  const scaleX = 780 / rect.width;
+  const scaleY = 500 / rect.height;
+  const mx = (evt.clientX - rect.left) * scaleX;
+  const my = (evt.clientY - rect.top) * scaleY;
+
+  let nearest = null;
+  let bestD2 = 144;
+  for (const item of vaVisibleForeground) {
+    const dx = item.x - mx;
+    const dy = item.y - my;
+    const d2 = dx * dx + dy * dy;
+    if (d2 < bestD2) {
+      bestD2 = d2;
+      nearest = item;
+    }
+  }
+
+  if (!nearest) {
+    el.vaTooltip.classList.add("hidden");
+    return;
+  }
+
+  const [v, a, y, pIdx, cIdx, h] = nearest.pt;
+  const parlName = PARL_NAMES[vaTimeline.parliaments[pIdx]] || vaTimeline.parliaments[pIdx];
+  const catName = vaTimeline.categories[cIdx];
+  el.vaTooltip.innerHTML =
+    `<strong>${escapeHtml(catName)}</strong><br/>` +
+    `${escapeHtml(parlName)} · ${y}<br/>` +
+    `est_V = ${v.toFixed(2)} · est_A = ${a.toFixed(2)} · heat = ${h >= 0 ? "+" : ""}${h.toFixed(2)}`;
+  el.vaTooltip.style.left = `${Math.min(rect.width - 210, Math.max(8, evt.clientX - rect.left + 12))}px`;
+  el.vaTooltip.style.top = `${Math.max(8, evt.clientY - rect.top - 52)}px`;
+  el.vaTooltip.classList.remove("hidden");
 }
 
 async function init() {
   bindEvents();
   try {
-    const [modelResp, exResp] = await Promise.all([
+    const [modelResp, exResp, tlResp] = await Promise.all([
       fetch("./data/web_model.json"),
       fetch("./data/examples.json"),
+      fetch("./data/va_timeline.json"),
     ]);
-    if (!modelResp.ok || !exResp.ok) {
-      throw new Error(`HTTP ${modelResp.status} / ${exResp.status}`);
+    if (!modelResp.ok || !exResp.ok || !tlResp.ok) {
+      throw new Error(`HTTP ${modelResp.status} / ${exResp.status} / ${tlResp.status}`);
     }
     webModel = await modelResp.json();
     examplesData = await exResp.json();
+    vaTimeline = await tlResp.json();
 
     vocabMap = new Map();
     webModel.tfidf.vocab.forEach((term, idx) => vocabMap.set(term, idx));
 
+    el.vaYearSlider.min = String(vaTimeline.min_year);
+    el.vaYearSlider.max = String(vaTimeline.max_year);
+    el.vaYearSlider.value = "2013";
+
     renderWhiteBookCharts();
     renderExamplesList();
+    renderVaTimeline();
 
-    // Load the first flagship example immediately
     if (examplesData.length > 0) {
       selectCuratedExample(examplesData[0]);
     }
   } catch (err) {
     el.modeBadge.className = "mode-badge pill-danger";
-    el.modeBadge.textContent = "Erreur de chargement — ouvrir via un serveur HTTP (ex: GitHub Pages ou python -m http.server)";
+    el.modeBadge.textContent = "Load error — serve via HTTP (e.g., GitHub Pages or python -m http.server)";
     console.error("Failed to initialize demo:", err);
   }
 }
