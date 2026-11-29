@@ -834,6 +834,211 @@ plt.show()
     )
 
     # ------------------------------------------------------------------
+    # Section 5b (NEW): Exact Python reproduction of R ggplot2 Valence x Arousal scatter
+    #                   + facets by parliament & by period
+    # ------------------------------------------------------------------
+    md(
+        """
+### 5.2 Plan Valence (`est_V`) × Arousal (`est_A`) — Reproduction du graphe R et déclinaisons par parlement & par période
+
+Reproduction exacte en Python du nuage de points `ggplot2` :
+* **Priorité de couleur principale** du sophisme le plus rare/spécifique au plus fréquent (`Appel à l'autorité` → … → `Ad hominem`).
+* **Fond gris** (`#CFCFCF`, `alpha=0.25`) : discours non fallacieux (`n = 9 190`).
+* **Premier plan coloré** (`alpha=0.85`) : discours fallacieux (`n = 810`), avec jitter reproductible (`±0,012`, `seed=42`).
+* Décliné ensuite en **facettes par parlement** (4 chambres) puis **par période** (`1988–1999`, `2000–2009`, `2010–2016`, `2017–2026`) pour suivre l'évolution de la géométrie du nuage.
+"""
+    )
+
+    code(
+        """
+# Exact priority order & palette matching the R ggplot2 figure
+R_PRIORITY = [
+    ("fallacy_appel_autorite", "Appel à l'autorité"),
+    ("fallacy_fausse_cause", "Fausse cause"),
+    ("fallacy_appel_popularite", "Appel à la popularité"),
+    ("fallacy_faux_dilemme", "Faux dilemme"),
+    ("fallacy_slogan", "Slogan"),
+    ("fallacy_pente_glissante", "Pente glissante"),
+    ("fallacy_tu_quoque", "Tu quoque / Whataboutism"),
+    ("fallacy_generalisation_hative", "Généralisation hâtive"),
+    ("fallacy_homme_de_paille", "Homme de paille"),
+    ("fallacy_appel_emotion", "Appel à l'émotion"),
+    ("fallacy_ad_hominem", "Ad hominem"),
+]
+
+R_LEGEND_ORDER = [
+    "Non fallacieux",
+    "Appel à l'autorité",
+    "Fausse cause",
+    "Appel à la popularité",
+    "Faux dilemme",
+    "Slogan",
+    "Pente glissante",
+    "Tu quoque / Whataboutism",
+    "Généralisation hâtive",
+    "Homme de paille",
+    "Autre sophisme",
+    "Appel à l'émotion",
+    "Ad hominem",
+]
+
+R_PALETTE = {
+    "Non fallacieux": "#CFCFCF",
+    "Ad hominem": "#E41A1C",
+    "Appel à l'émotion": "#FF7F00",
+    "Homme de paille": "#984EA3",
+    "Généralisation hâtive": "#377EB8",
+    "Tu quoque / Whataboutism": "#4DAF4A",
+    "Pente glissante": "#A65628",
+    "Slogan": "#F781BF",
+    "Faux dilemme": "#1B9E77",
+    "Appel à la popularité": "#E6AB02",
+    "Fausse cause": "#66A61E",
+    "Appel à l'autorité": "#00BFC4",
+    "Autre sophisme": "#444444",
+}
+
+def assign_primary_fallacy(frame: pd.DataFrame) -> pd.Series:
+    out = pd.Series("Autre sophisme", index=frame.index, dtype=object)
+    # Assign in reverse priority so earlier (rarer) items win, matching R case_when
+    for col, lbl in reversed(R_PRIORITY):
+        out.loc[frame[col].astype(bool)] = lbl
+    out.loc[~frame["fallacieux"].astype(bool)] = "Non fallacieux"
+    return out
+
+df_va = df[["est_V", "est_A", "fallacieux", "source", "period", "heat"]].copy()
+df_va["fallacy_type"] = assign_primary_fallacy(df)
+
+rng = np.random.default_rng(42)
+df_va["est_V_jit"] = df_va["est_V"] + rng.uniform(-0.012, 0.012, size=len(df_va))
+df_va["est_A_jit"] = df_va["est_A"] + rng.uniform(-0.012, 0.012, size=len(df_va))
+
+from matplotlib.lines import Line2D
+
+def draw_va_scatter(ax, sub: pd.DataFrame, *, s_bg: float = 10, s_fg: float = 24, show_centroids: bool = False):
+    ax.axvline(0.5, linestyle="--", color="#a6a6a6", linewidth=0.8, zorder=1)
+    ax.axhline(0.5, linestyle="--", color="#a6a6a6", linewidth=0.8, zorder=1)
+
+    # 1. Grey background: non-fallacious speeches
+    bg = sub[~sub["fallacieux"].astype(bool)]
+    ax.scatter(
+        bg["est_V_jit"], bg["est_A_jit"],
+        c=R_PALETTE["Non fallacieux"], s=s_bg, alpha=0.25, edgecolors="none", rasterized=True, zorder=2
+    )
+
+    # 2. Colored foreground: fallacious speeches
+    fg = sub[sub["fallacieux"].astype(bool)]
+    for lbl in R_LEGEND_ORDER[1:]:
+        grp = fg[fg["fallacy_type"] == lbl]
+        if len(grp) == 0:
+            continue
+        ax.scatter(
+            grp["est_V_jit"], grp["est_A_jit"],
+            c=R_PALETTE[lbl], s=s_fg, alpha=0.85, edgecolors="none", zorder=3
+        )
+
+    if show_centroids and len(bg) > 0 and len(fg) > 0:
+        ax.scatter(bg["est_V"].mean(), bg["est_A"].mean(), marker="X", s=95, c="#555555", edgecolors="white", lw=1.2, zorder=5)
+        ax.scatter(fg["est_V"].mean(), fg["est_A"].mean(), marker="X", s=110, c="#000000", edgecolors="white", lw=1.2, zorder=6)
+
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.grid(True, linestyle=":", alpha=0.5)
+
+legend_handles = [
+    Line2D([0], [0], marker="o", color="none", markerfacecolor=R_PALETTE[lbl], markersize=7.5, alpha=1.0, label=lbl)
+    for lbl in R_LEGEND_ORDER
+]
+
+# ---- 1. GLOBAL SCATTER (exact R reproduction) ----
+fig, ax = plt.subplots(figsize=(10.5, 6.8))
+draw_va_scatter(ax, df_va, s_bg=11, s_fg=28)
+ax.set_xlabel("Valence estimée (est_V)", fontsize=11)
+ax.set_ylabel("Arousal estimé (est_A)", fontsize=11)
+n_non = int((~df_va["fallacieux"].astype(bool)).sum())
+n_fal = int(df_va["fallacieux"].astype(bool).sum())
+ax.set_title(
+    f"Discours parlementaires dans le plan Valence (est_V) × Arousal (est_A)\\n"
+    f"Gris : non fallacieux (n = {n_non:,}) | Couleurs : discours fallacieux (n = {n_fal:,})".replace(",", " "),
+    fontsize=11.5,
+    pad=12,
+)
+ax.legend(handles=legend_handles, title="Type de raisonnement", bbox_to_anchor=(1.02, 0.5), loc="center left", frameon=True, fontsize=9)
+plt.tight_layout()
+plt.savefig(ARTIFACTS_DIR / "fig_va_scatter_global.png", bbox_inches="tight")
+plt.show()
+
+# ---- 2. FACETS BY PARLIAMENT (2x2) ----
+fig, axes = plt.subplots(2, 2, figsize=(13.5, 10.2), sharex=True, sharey=True)
+parl_order = ["assemblee", "uk_commons", "us_congress", "senat"]
+for ax, src in zip(axes.flat, parl_order):
+    sub = df_va[df_va["source"] == src]
+    draw_va_scatter(ax, sub, s_bg=9, s_fg=22, show_centroids=True)
+    nf = int(sub["fallacieux"].astype(bool).sum())
+    pct = 100.0 * nf / len(sub)
+    ax.set_title(f"{PARL_LABELS[src]} — {nf} / {len(sub)} fallacieux ({pct:.1f}%)", fontsize=10.5)
+for ax in axes[1, :]:
+    ax.set_xlabel("Valence estimée (est_V)")
+for ax in axes[:, 0]:
+    ax.set_ylabel("Arousal estimé (est_A)")
+
+centroid_handles = [
+    Line2D([0], [0], marker="X", color="none", markerfacecolor="#555555", markeredgecolor="white", markersize=9, label="Centroïde non fallacieux"),
+    Line2D([0], [0], marker="X", color="none", markerfacecolor="#000000", markeredgecolor="white", markersize=9, label="Centroïde fallacieux"),
+]
+fig.legend(
+    handles=legend_handles + centroid_handles,
+    title="Type de raisonnement",
+    bbox_to_anchor=(1.01, 0.5),
+    loc="center left",
+    frameon=True,
+    fontsize=9,
+)
+fig.suptitle("Plan Valence × Arousal par parlement (croix = centroïdes moyen non fallacieux vs fallacieux)", fontsize=12.5, fontweight="bold", y=1.01)
+plt.tight_layout()
+plt.savefig(ARTIFACTS_DIR / "fig_va_scatter_by_parliament.png", bbox_inches="tight")
+plt.show()
+
+# ---- 3. FACETS BY PERIOD (2x2) ----
+fig, axes = plt.subplots(2, 2, figsize=(13.5, 10.2), sharex=True, sharey=True)
+period_order = ["1988–1999", "2000–2009", "2010–2016", "2017–2026"]
+for ax, per in zip(axes.flat, period_order):
+    sub = df_va[df_va["period"] == per]
+    draw_va_scatter(ax, sub, s_bg=9, s_fg=22, show_centroids=True)
+    nf = int(sub["fallacieux"].astype(bool).sum())
+    pct = 100.0 * nf / len(sub)
+    h_mean = sub["heat"].mean()
+    ax.set_title(f"{per} — {nf} / {len(sub)} fallacieux ({pct:.1f}%) | heat = {h_mean:+.3f}", fontsize=10.5)
+for ax in axes[1, :]:
+    ax.set_xlabel("Valence estimée (est_V)")
+for ax in axes[:, 0]:
+    ax.set_ylabel("Arousal estimé (est_A)")
+
+fig.legend(
+    handles=legend_handles + centroid_handles,
+    title="Type de raisonnement",
+    bbox_to_anchor=(1.01, 0.5),
+    loc="center left",
+    frameon=True,
+    fontsize=9,
+)
+fig.suptitle("Évolution du nuage Valence × Arousal par période (1988–2026)", fontsize=12.5, fontweight="bold", y=1.01)
+plt.tight_layout()
+plt.savefig(ARTIFACTS_DIR / "fig_va_scatter_by_period.png", bbox_inches="tight")
+plt.show()
+"""
+    )
+
+    md(
+        """
+### Analyse — Séparation nette dans le plan Valence × Arousal (global, par chambre et par période)
+* **Séparation géométrique spectaculaire** : la quasi-totalité des discours fallacieux (points colorés) se concentre dans le **quadrant supérieur gauche** (`est_V < 0,40` et `est_A > 0,60` : faible valence + fort arousal = *high heat*), formant un nuage nettement détaché du cœur gris des discours non fallacieux centré près de `(0,50 ; 0,35)`.
+* **Invariance institutionnelle (facettes par parlement)** : le saut du centroïde entre discours non fallacieux (`✕` gris) et discours fallacieux (`✕` noir) est presque identique dans les 4 parlements, avec simplement une densité colorée deux fois plus forte à l'Assemblée nationale (`10,7%`) et aux Communes (`9,6%`) qu'au Sénat (`4,7%`).
+* **Stabilité structurelle dans le temps (facettes par période)** : d'une décennie à l'autre (`1988–1999` à `2017–2026`), la zone d'occupation des sophismes reste remarquablement stable dans le quadrant supérieur gauche, avec une densification visible des points rouges (*Ad hominem*), orange (*Appel à l'émotion*) et roses (*Slogan*) entre `2000–2009` et `2017–2026`.
+"""
+    )
+
+    # ------------------------------------------------------------------
     # Section 6 (NEW): Fine-grained temporal evolution by fallacy type
     # ------------------------------------------------------------------
     md(
