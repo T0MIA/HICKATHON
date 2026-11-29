@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hemicycle Heat — Détecteur de sophismes et chaleur parlementaire</title>
+  <meta name="description" content="Outil interactif du Groupe 33 (Hi!ckathon #7 – AI & Democracy) : détecter les raisonnements potentiellement fallacieux, la chaleur émotionnelle et le risque de réaction de l'hémicycle." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">Hi!ckathon #7 · Track 4 · Groupe 33</span>
+        <h1>Pourquoi un discours fait-il bouillir l'hémicycle&nbsp;?</h1>
+        <p class="subtitle">
+          Détection de raisonnements potentiellement fallacieux, mesure de la chaleur émotionnelle
+          (<code>heat = est_A − est_V</code>) et estimation du risque de réaction du public — 100&nbsp;% CPU dans votre navigateur.
+        </p>
+      </div>
+      <div class="header-stats" aria-label="Repères du corpus">
+        <div class="stat-pill">
+          <span class="stat-val">10 000</span>
+          <span class="stat-lbl">discours · 4 parlements</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-val">+2,03 SD</span>
+          <span class="stat-lbl">chaleur si sophisme</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-val">×4,6</span>
+          <span class="stat-lbl">réactions explicites</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Left Column: Curated Examples + Free Speech Input -->
+    <section class="panel input-panel" aria-label="Saisie et sélection de discours">
+      <div class="panel-header">
+        <div>
+          <h2>1. Choisir un exemple ou saisir un discours</h2>
+          <p class="panel-hint">Testez nos 10 discours parlementaires remarquables (avec interprétation experte) ou collez n'importe quel discours en français ou en anglais.</p>
+        </div>
+      </div>
+
+      <!-- Filter tabs for curated examples -->
+      <div class="example-controls">
+        <div class="filter-chips" role="tablist" aria-label="Filtrer les exemples">
+          <button class="chip active" data-filter="all" type="button">Tous (10)</button>
+          <button class="chip" data-filter="reaction" type="button">🔥 Réactions</button>
+          <button class="chip" data-filter="hot" type="button">🎯 Chaleur max</button>
+          <button class="chip" data-filter="category" type="button">📚 Par catégorie</button>
+          <button class="chip" data-filter="contrast" type="button">⚖️ Contrôles</button>
+        </div>
+        <div id="examplesList" class="examples-grid" aria-label="Exemples de la base de données"></div>
+      </div>
+
+      <div class="divider-label"><span>ou analyser votre propre discours (FR / EN)</span></div>
+
+      <form id="speechForm" class="speech-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="parliamentSelect">Chambre / Parlement</label>
+            <select id="parliamentSelect">
+              <option value="assemblee">Assemblée nationale (FR)</option>
+              <option value="senat">Sénat (FR)</option>
+              <option value="uk_commons">House of Commons (UK)</option>
+              <option value="us_congress">US Congress (US)</option>
+            </select>
+          </div>
+          <div class="quick-presets">
+            <button type="button" class="btn-ghost" id="btnPresetHot" title="Tester un discours libre combatif">Essai combatif</button>
+            <button type="button" class="btn-ghost" id="btnPresetCalm" title="Tester un discours libre factuel">Essai factuel</button>
+            <button type="button" class="btn-ghost" id="btnClear">Effacer</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="speechInput">Texte du discours</label>
+            <span id="wordCounter" class="mono-muted">0 mots</span>
+          </div>
+          <textarea
+            id="speechInput"
+            rows="7"
+            placeholder="Collez ou rédigez un extrait de discours parlementaire (ex. « Monsieur le ministre, votre politique est un échec total et vous méprisez les familles françaises ! »)..."
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="btnAnalyze">
+            <span class="btn-dot"></span> Analyser le discours
+          </button>
+          <span class="shortcut-hint">Astuce : <kbd>Ctrl</kbd> + <kbd>Entrée</kbd></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right Column: Prediction, Highlighted Passage & Explanation -->
+    <section class="panel results-panel" aria-label="Résultats de l'analyse">
+      <div class="panel-header results-header">
+        <div>
+          <h2>2. Diagnostic rhétorique &amp; thermique</h2>
+          <div id="modeBadge" class="mode-badge mode-loading">Chargement du modèle…</div>
+        </div>
+        <div id="latencyTag" class="mono-muted"></div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <article class="kpi-card" id="kpiFallacy">
+          <div class="kpi-top">
+            <span class="kpi-label">Raisonnement fallacieux</span>
+            <span id="fallacyStatusPill" class="status-pill">—</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="fallacyProbVal" class="kpi-value">—</span>
+            <span id="fallacySub" class="kpi-sub">probabilité modèle</span>
+          </div>
+          <div class="meter-track"><div id="fallacyBar" class="meter-fill"></div></div>
+        </article>
+
+        <article class="kpi-card" id="kpiHeat">
+          <div class="kpi-top">
+            <span class="kpi-label">Emotional Heat</span>
+            <span id="heatLevelPill" class="status-pill">—</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="heatVal" class="kpi-value">—</span>
+            <span id="heatSdVal" class="kpi-sub">est_A − est_V</span>
+          </div>
+          <div class="meter-track heat-track"><div id="heatBar" class="meter-fill"></div></div>
+        </article>
+
+        <article class="kpi-card" id="kpiReaction">
+          <div class="kpi-top">
+            <span class="kpi-label">Audience Reaction Score</span>
+            <span id="reactionLevelPill" class="status-pill">—</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="reactionVal" class="kpi-value">—</span>
+            <span id="reactionSub" class="kpi-sub">standardisé / parlement</span>
+          </div>
+          <div class="meter-track"><div id="reactionBar" class="meter-fill"></div></div>
+        </article>
+      </div>
+
+      <!-- Highlighted Speech Passage -->
+      <div class="card-block">
+        <div class="block-head">
+          <h3>Passage mis en évidence dans le discours</h3>
+          <span id="highlightMeta" class="mono-muted"></span>
+        </div>
+        <div id="highlightedText" class="speech-reader">
+          Sélectionnez un exemple ou lancez une analyse pour afficher le surlignage du passage déclencheur.
+        </div>
+        <div id="triggerTokensRow" class="trigger-tokens hidden"></div>
+      </div>
+
+      <!-- Interpretation & Explanation ("Why it makes the chamber boil") -->
+      <div class="card-block interpretation-block" id="interpretationCard">
+        <div class="block-head">
+          <h3>Pourquoi ce discours fait réagir l'hémicycle</h3>
+          <span id="interpSourceBadge" class="interp-badge">—</span>
+        </div>
+        <div class="interp-grid">
+          <div class="interp-item">
+            <h4>Mécanisme repéré dans le passage</h4>
+            <p id="interpWhyFlagged">—</p>
+          </div>
+          <div class="interp-item">
+            <h4>Effet sur la chaleur &amp; l'audience</h4>
+            <p id="interpWhyBoils">—</p>
+          </div>
+          <div class="interp-item interp-tip">
+            <h4>Piste de reformulation / lecture critique</h4>
+            <p id="interpTip">—</p>
+          </div>
+        </div>
+        <div id="interpRefs" class="interp-refs"></div>
+      </div>
+
+      <!-- Category Breakdown (6 Goffredo + 6 Extended) -->
+      <div class="card-block">
+        <div class="block-head">
+          <h3>Décomposition par catégorie de sophisme</h3>
+          <label class="toggle-ext">
+            <input type="checkbox" id="toggleExtended" />
+            Afficher les 6 catégories étendues
+          </label>
+        </div>
+        <div id="categoryBars" class="cat-bars"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- White Book Empirical Findings Section -->
+  <section class="container wb-section" aria-label="Résultats empiriques du White Book">
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>3. Ce que montrent nos 10 000 discours (White Book — Section 3)</h2>
+          <p class="panel-hint">
+            Effets marginaux estimés par OLS (erreurs-types robustes HC3) des 6 catégories de <em>Goffredo et al. (2022)</em>,
+            en contrôlant pour le parlement, la longueur du discours et le vocabulaire émotionnel NRC.
+          </p>
+        </div>
+      </div>
+      <div class="wb-grid">
+        <div class="wb-chart-wrap">
+          <h4>Effet contrôlé sur la chaleur émotionnelle (β en SD, IC 95&nbsp;%)</h4>
+          <div id="wbHeatChart" class="wb-bars"></div>
+        </div>
+        <div class="wb-chart-wrap">
+          <h4>Effet contrôlé sur les interruptions / réactions explicites (pp, IC 95&nbsp;%)</h4>
+          <div id="wbInterrChart" class="wb-bars"></div>
+        </div>
+      </div>
+      <div class="ethics-banner">
+        <strong>Transparence, frugalité &amp; Règle 7 bis :</strong>
+        Les alertes signalent des raisonnements <em>potentiellement</em> fallacieux et mesurent des associations statistiques, non une causalité ni une intention prouvée.
+        Aucune personnalité politique n'est ciblée ou notée : seul le mécanisme rhétorique d'un texte est analysé.
+        Le modèle final fonctionne intégralement sur CPU (0,93&nbsp;MB, &lt;5&nbsp;ms par discours dans le navigateur) et standardise les scores de réaction au sein de chaque parlement.
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Groupe 33</strong> — ENSTA, ENSAE, HEC Paris · Hi!ckathon #7 (Hi! PARIS — AI &amp; Democracy)</span>
+      <span>Code source &amp; modèles : <code>src/task2_fall/</code> · Démo statique : <code>demo/</code></span>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

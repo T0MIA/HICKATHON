@@ -1,0 +1,646 @@
+[
+  {
+    "id": 55300,
+    "short_title": "Assemblée nationale — Écraser l'identité rurale",
+    "tag": "Réaction en séance • Ad hominem + Émotion",
+    "badge_type": "reaction",
+    "source": "assemblee",
+    "date": "2013-02-19",
+    "clean_text": "À ce stade de nos débats, les choses sont claires, et il ne faut pas y aller par quatre chemins. Votre objectif, c'est de faire en sorte que, dans les départements, le poids de la population des milieux urbains écrase l'identité des territoires ruraux. (« Très bien ! » et applaudissements sur les bancs des groupes UMP et UDI.) C'est tout simplement cela, et, moi qui suis élu d'un département dont une moitié de la population vit dans les villes et l'autre dans les territoires ruraux, je sais le calcul que vous avez fait pour garder la présidence du conseil général grâce à ce mode de scrutin, comme je sais que vous le faites dans d'autres départements où vous aspirez à prendre la présidence du conseil général. En fait, ce que vous proposez là est assez surprenant. Cela en a d'ailleurs surpris beaucoup : la présidente de la délégation aux droits des femmes et aussi – faites attention, monsieur le ministre, à ceux qui sont au banc des commissions, à côté du vôtre – le rapporteur de ce texte.",
+    "suspected_passage": "Votre objectif, c'est de faire en sorte que, dans les départements, le poids de la population des milieux urbains écrase l'identité des territoires ruraux.",
+    "observed": {
+      "fallacieux": true,
+      "active_categories": [
+        "fallacy_ad_hominem",
+        "fallacy_appel_emotion",
+        "fallacy_homme_de_paille"
+      ],
+      "est_A": 0.85,
+      "est_V": 0.15,
+      "heat": 0.7,
+      "heat_sd": 2.62,
+      "audience_reaction_score": 6.293,
+      "audience_reaction_cue_any": 1,
+      "nrc_V_mean": 0.573
+    },
+    "full_model_pred": {
+      "fallacieux_proba": 0.8285,
+      "fallacieux": true,
+      "category_probas": {
+        "fallacy_ad_hominem": 0.8851,
+        "fallacy_appel_autorite": 0.006,
+        "fallacy_appel_emotion": 0.7701,
+        "fallacy_fausse_cause": 0.0198,
+        "fallacy_slogan": 0.0216,
+        "fallacy_pente_glissante": 0.1327,
+        "fallacy_homme_de_paille": 0.8923,
+        "fallacy_faux_dilemme": 0.0109,
+        "fallacy_generalisation_hative": 0.4721,
+        "fallacy_tu_quoque": 0.1516,
+        "fallacy_appel_popularite": 0.2826,
+        "fallacy_autre": 0.2396
+      },
+      "category_flags": {
+        "fallacy_ad_hominem": true,
+        "fallacy_appel_autorite": false,
+        "fallacy_appel_emotion": true,
+        "fallacy_fausse_cause": false,
+        "fallacy_slogan": false,
+        "fallacy_pente_glissante": false,
+        "fallacy_homme_de_paille": true,
+        "fallacy_faux_dilemme": false,
+        "fallacy_generalisation_hative": false,
+        "fallacy_tu_quoque": false,
+        "fallacy_appel_popularite": false,
+        "fallacy_autre": false
+      },
+      "heat": 0.41,
+      "heat_sd": 1.65,
+      "audience_reaction_score": 2.295
+    },
+    "interpretation": {
+      "why_flagged": "L'intervention impute directement une intention malveillante à la majorité (« Votre objectif, c'est de faire en sorte que [...] écrase l'identité des territoires ruraux »), mêlant procès d'intention (ad hominem), caricature de la position adverse (homme de paille) et dramatisation identitaire (appel à l'émotion).",
+      "why_chamber_boils": "L'attaque frontale en 2e personne (« Votre objectif ») associée à un verbe violent (« écrase ») crée un double effet : elle galvanise le propre camp — le compte rendu note immédiatement « (« Très bien ! » et applaudissements) » — tout en braquant la majorité. Dans nos régressions contrôlées sur 10 000 discours, l'ad hominem est le premier moteur de chaleur (+1,38 SD) et tire nettement les interruptions/réactions à la hausse (+1,12 pp), confirmant Osnabrügge et al. (2021) sur l'usage stratégique de la rhétorique émotive pour l'audience.",
+      "pre_delivery_tip": "Remplacer le procès d'intention (« Votre objectif, c'est d'écraser... ») par une critique des effets mesurables du découpage territorial (« Ce mode de calcul réduit mécaniquement la représentation des cantons ruraux de X % ») permet de conserver la force du fond sans déclencher l'escalade.",
+      "literature_ref": "Goffredo et al. (2022) · Osnabrügge et al. (2021) · Heritage & Greatbatch (1986)"
+    }
+  },
+  {
+    "id": 75002,
+    "short_title": "Assemblée nationale — « Supprimer la fête des mères ? »",
+    "tag": "Réaction en séance • Pente glissante + Tu quoque",
+    "badge_type": "reaction",
+    "source": "assemblee",
+    "date": "2013-02-04",
+    "clean_text": "Avec cet article, le père adoptif dans un couple hétérosexuel n'a plus la primauté dans la transmission du nom à l'enfant. Chers collègues de la majorité, je veux souligner l'incohérence de vos positions. Vous modifiez les règles de transmission du nom au motif de l'égalité des sexes et de la lutte contre la discrimination dont les femmes pourraient être victimes. Mais ces raisons ne vous ont pas empêchés de voter contre notre amendement tendant à privilégier le lien mère-enfant ! Elles ne vous ont pas empêchés non plus de voter contre notre amendement tendant à interdire la publicité sur internet pour des pratiques visant à la marchandisation du corps de la femme ! Elles ne vous ont pas empêchés de poser une question écrite en vue de débaptiser les écoles maternelles ! Pourquoi ne pas supprimer demain le mot « maternité », ou bien la fête des mères ? (Applaudissements sur les bancs du groupe UMP. – Exclamations sur les bancs du groupe SRC.)",
+    "suspected_passage": "Elles ne vous ont pas empêchés de poser une question écrite en vue de débaptiser les écoles maternelles ! Pourquoi ne pas supprimer demain le mot « maternité », ou bien la fête des mères ?",
+    "observed": {
+      "fallacieux": true,
+      "active_categories": [
+        "fallacy_pente_glissante",
+        "fallacy_homme_de_paille",
+        "fallacy_tu_quoque"
+      ],
+      "est_A": 0.8,
+      "est_V": 0.2,
+      "heat": 0.6,
+      "heat_sd": 2.29,
+      "audience_reaction_score": 6.311,
+      "audience_reaction_cue_any": 1,
+      "nrc_V_mean": 0.557
+    },
+    "full_model_pred": {
+      "fallacieux_proba": 0.962,
+      "fallacieux": true,
+      "category_probas": {
+        "fallacy_ad_hominem": 0.8903,
+        "fallacy_appel_autorite": 0.1561,
+        "fallacy_appel_emotion": 0.8748,
+        "fallacy_fausse_cause": 0.0827,
+        "fallacy_slogan": 0.7339,
+        "fallacy_pente_glissante": 0.9741,
+        "fallacy_homme_de_paille": 0.9749,
+        "fallacy_faux_dilemme": 0.0701,
+        "fallacy_generalisation_hative": 0.6523,
+        "fallacy_tu_quoque": 0.9615,
+        "fallacy_appel_popularite": 0.1618,
+        "fallacy_autre": 0.7802
+      },
+      "category_flags": {
+        "fallacy_ad_hominem": true,
+        "fallacy_appel_autorite": false,
+        "fallacy_appel_emotion": true,
+        "fallacy_fausse_cause": false,
+        "fallacy_slogan": true,
+        "fallacy_pente_glissante": true,
+        "fallacy_homme_de_paille": true,
+        "fallacy_faux_dilemme": false,
+        "fallacy_generalisation_hative": true,
+        "fallacy_tu_quoque": true,
+        "fallacy_appel_popularite": false,
+        "fallacy_autre": true
+      },
+      "heat": 0.637,
+      "heat_sd": 2.41,
+      "audience_reaction_score": 2.7
+    },
+    "interpretation": {
+      "why_flagged": "Le passage combine une dénonciation d'incohérence (« souligner l'incohérence de vos positions », tu quoque) avec une extrapolation dramatisée sans lien logique démontré (« Pourquoi ne pas supprimer demain le mot « maternité », ou bien la fête des mères ? », pente glissante + homme de paille).",
+      "why_chamber_boils": "Accuser l'adversaire d'hypocrisie déclenche une hostilité immédiate dans l'hémicycle : Jordan et al. (2017) montrent que la perception d'hypocrisie suscite une réaction morale particulièrement vive car elle donne le sentiment d'être trompé. La question rhétorique catastrophiste en fin de séquence amplifie l'arousal (est_A = 0,80) et déclenche une réaction explicite consignée au procès-verbal.",
+      "pre_delivery_tip": "Isoler le point juridique précis (les règles de transmission du nom) et questionner sa cohérence avec le droit existant, sans extrapoler vers des scénarios symboliques hors du texte débattu.",
+      "literature_ref": "Jordan et al. (2017) · Algan et al. (2025)"
+    }
+  },
+  {
+    "id": 643305,
+    "short_title": "UK House of Commons — Défiance totale sur le vote (Brexit)",
+    "tag": "Ad hominem pur • Très forte chaleur",
+    "badge_type": "hot",
+    "source": "uk_commons",
+    "date": "2018-12-11",
+    "clean_text": "Why would anyone believe a word that the Government say about when the vote will take place when Ministers have spent weeks promising that the vote would be today, and when the Prime Minister's only hope of survival is to delay the vote till the last possible minute to try to force MPs to change their minds?",
+    "suspected_passage": "Why would anyone believe a word that the Government say about when the vote will take place when Ministers have spent weeks promising that the vote would be today, and when the Prime Minister's only hope of survival is to delay the vote till the last possible minute to try to force MPs to change their minds?",
+    "observed": {
+      "fallacieux": true,
+      "active_categories": [
+        "fallacy_ad_hominem"
+      ],
+      "est_A": 0.85,
+      "est_V": 0.1,
+      "heat": 0.75,
+      "heat_sd": 2.79,
+      "audience_reaction_score": -0.141,
+      "audience_reaction_cue_any": 0,
+      "nrc_V_mean": 0.553
+    },
+    "full_model_pred": {
+      "fallacieux_proba": 0.7855,
+      "fallacieux": true,
+      "category_probas": {
+        "fallacy_ad_hominem": 0.8046,
+        "fallacy_appel_autorite": 0.0025,
+        "fallacy_appel_emotion": 0.1075,
+        "fallacy_fausse_cause": 0.0608,
+        "fallacy_slogan": 0.0076,
+        "fallacy_pente_glissante": 0.03,
+        "fallacy_homme_de_paille": 0.1739,
+        "fallacy_faux_dilemme": 0.068,
+        "fallacy_generalisation_hative": 0.0399,
+        "fallacy_tu_quoque": 0.0771,
+        "fallacy_appel_popularite": 0.3038,
+        "fallacy_autre": 0.3685
+      },
+      "category_flags": {
+        "fallacy_ad_hominem": true,
+        "fallacy_appel_autorite": false,
+        "fallacy_appel_emotion": false,
+        "fallacy_fausse_cause": false,
+        "fallacy_slogan": false,
+        "fallacy_pente_glissante": false,
+        "fallacy_homme_de_paille": false,
+        "fallacy_faux_dilemme": false,
+        "fallacy_generalisation_hative": false,
+        "fallacy_tu_quoque": false,
+        "fallacy_appel_popularite": false,
+        "fallacy_autre": false
+      },
+      "heat": 0.393,
+      "heat_sd": 1.59,
+      "audience_reaction_score": -0.218
+    },
+    "interpretation": {
+      "why_flagged": "Sous forme d'une unique question rhétorique accusatrice (« Why would anyone believe a word... only hope of survival is to delay the vote »), le discours attaque la crédibilité et les mobiles personnels de survie politique du gouvernement plutôt que le contenu de l'accord.",
+      "why_chamber_boils": "Cet extrait illustre l'ad hominem « pur » à chaleur extrême (heat = +0,75, soit +2,79 SD) malgré un format très court (58 mots) et un lexique NRC presque neutre (0,55). Mettre en doute la sincérité de l'interlocuteur (« believe a word ») bloque le débat de fond et pousse la salle dans un registre défensif ou railleur typique des séances tendues aux Communes.",
+      "pre_delivery_tip": "Formuler la question sur le calendrier institutionnel (« Quelle garantie procédurale assure que le vote aura bien lieu avant le X ? ») plutôt que sur la survie politique supposée du gouvernement.",
+      "literature_ref": "Goffredo et al. (2022) · Jordan et al. (2017)"
+    }
+  },
+  {
+    "id": 336078,
+    "short_title": "Sénat — « Mais qu'en savez-vous ? Manque de respect »",
+    "tag": "Ad hominem frontal • Sénat (chambre calme)",
+    "badge_type": "hot",
+    "source": "senat",
+    "date": "2013-04-10",
+    "clean_text": "Vous invoquez le double traumatisme de ces enfants, leurs carences affectives. Mais qu'en savez-vous ? Avez-vous su les entendre lorsqu'ils ont été auditionnés ? Quant à la « normalité », ils apprécieront… Je vous le dis franchement, vous faites preuve au pire d'un manque de respect, au mieux d'une méconnaissance des projets parentaux des familles homoparentales.",
+    "suspected_passage": "Je vous le dis franchement, vous faites preuve au pire d'un manque de respect, au mieux d'une méconnaissance des projets parentaux des familles homoparentales.",
+    "observed": {
+      "fallacieux": true,
+      "active_categories": [
+        "fallacy_ad_hominem"
+      ],
+      "est_A": 0.85,
+      "est_V": 0.15,
+      "heat": 0.7,
+      "heat_sd": 2.62,
+      "audience_reaction_score": -0.101,
+      "audience_reaction_cue_any": 0,
+      "nrc_V_mean": 0.532
+    },
+    "full_model_pred": {
+      "fallacieux_proba": 0.7793,
+      "fallacieux": true,
+      "category_probas": {
+        "fallacy_ad_hominem": 0.7946,
+        "fallacy_appel_autorite": 0.0272,
+        "fallacy_appel_emotion": 0.2614,
+        "fallacy_fausse_cause": 0.19,
+        "fallacy_slogan": 0.0565,
+        "fallacy_pente_glissante": 0.0591,
+        "fallacy_homme_de_paille": 0.376,
+        "fallacy_faux_dilemme": 0.0141,
+        "fallacy_generalisation_hative": 0.1346,
+        "fallacy_tu_quoque": 0.1431,
+        "fallacy_appel_popularite": 0.0411,
+        "fallacy_autre": 0.0925
+      },
+      "category_flags": {
+        "fallacy_ad_hominem": true,
+        "fallacy_appel_autorite": false,
+        "fallacy_appel_emotion": false,
+        "fallacy_fausse_cause": false,
+        "fallacy_slogan": false,
+        "fallacy_pente_glissante": false,
+        "fallacy_homme_de_paille": false,
+        "fallacy_faux_dilemme": false,
+        "fallacy_generalisation_hative": false,
+        "fallacy_tu_quoque": false,
+        "fallacy_appel_popularite": false,
+        "fallacy_autre": false
+      },
+      "heat": 0.507,
+      "heat_sd": 1.98,
+      "audience_reaction_score": 0.167
+    },
+    "interpretation": {
+      "why_flagged": "Une rafale d'interpellations directes à la 2e personne (« Mais qu'en savez-vous ? Avez-vous su les entendre ? ») culmine dans une disqualification morale directe (« vous faites preuve au pire d'un manque de respect, au mieux d'une méconnaissance »).",
+      "why_chamber_boils": "Même au Sénat — la chambre la moins conflictuelle de notre corpus (4,7 % de discours fallacieux) — la concentration de pronoms de 2e personne fait bondir la probabilité d'ad hominem (de 3 % à 20 % dans le dernier tiers de densité « vous/you ») et propulse la chaleur à +0,70 (+2,62 SD). L'interpellation personnelle transforme un désaccord normatif en affrontement interpersonnel.",
+      "pre_delivery_tip": "S'appuyer directement sur les auditions et témoignages recueillis en commission (« Les auditions montrent que... ») plutôt que de mettre en cause la bonne foi ou la compétence personnelle d'un collègue.",
+      "literature_ref": "Algan et al. (2025) · Goffredo et al. (2022)"
+    }
+  },
+  {
+    "id": 726568,
+    "short_title": "US Congress — « Champagne on Wall Street, Main Street gets the bill »",
+    "tag": "Slogan + Appel à l'émotion • Formule virale",
+    "badge_type": "hot",
+    "source": "us_congress",
+    "date": "2001-06-07",
+    "clean_text": "Mr. DeFAZIO. Mr. Speaker, as I speak, down at the White House they are signing the $2 trillion tax bill and champagne corks are popping on Wall Street. What about Main Street? Well, Main Street is getting the bill. Main Street is seeing higher gasoline prices, higher electric bills and natural gas prices. The President said, well, they could use their refund to help pay those costs. They give you some money and you send it to an energy company in Texas. Unfortunately nearly 30 percent of American families will not be getting any of that rebate. Most American families, more than half, pay more in Social Security taxes than they do income taxes. Many of those families will not get a penny of this so-called rebate. Some will get a check for a dollar. It costs the Federal Government 15 bucks to write the check and they will get a buck back. Hey, it buys almost a half a gallon of gas. Good deal. For the most wealthy families in America, this is a day to celebrate the repeal of the estate tax and other things that will benefit them tremendously, but for average Americans, Main Street Americans, it is business as usual in Washington, D.C. They will get the bill, not the check.",
+    "suspected_passage": "Mr. Speaker, as I speak, down at the White House they are signing the $2 trillion tax bill and champagne corks are popping on Wall Street. What about Main Street? Well, Main Street is getting the bill.",
+    "observed": {
+      "fallacieux": true,
+      "active_categories": [
+        "fallacy_appel_emotion",
+        "fallacy_slogan"
+      ],
+      "est_A": 0.85,
+      "est_V": 0.15,
+      "heat": 0.7,
+      "heat_sd": 2.62,
+      "audience_reaction_score": -0.205,
+      "audience_reaction_cue_any": 0,
+      "nrc_V_mean": 0.566
+    },
+    "full_model_pred": {
+      "fallacieux_proba": 0.9323,
+      "fallacieux": true,
+      "category_probas": {
+        "fallacy_ad_hominem": 0.8019,
+        "fallacy_appel_autorite": 0.05,
+        "fallacy_appel_emotion": 0.9318,
+        "fallacy_fausse_cause": 0.3072,
+        "fallacy_slogan": 0.7365,
+        "fallacy_pente_glissante": 0.8851,
+        "fallacy_homme_de_paille": 0.9248,
+        "fallacy_faux_dilemme": 0.8168,
+        "fallacy_generalisation_hative": 0.7494,
+        "fallacy_tu_quoque": 0.0457,
+        "fallacy_appel_popularite": 0.2019,
+        "fallacy_autre": 0.593
+      },
+      "category_flags": {
+        "fallacy_ad_hominem": true,
+        "fallacy_appel_autorite": false,
+        "fallacy_appel_emotion": true,
+        "fallacy_fausse_cause": false,
+        "fallacy_slogan": true,
+        "fallacy_pente_glissante": true,
+        "fallacy_homme_de_paille": true,
+        "fallacy_faux_dilemme": true,
+        "fallacy_generalisation_hative": true,
+        "fallacy_tu_quoque": false,
+        "fallacy_appel_popularite": false,
+        "fallacy_autre": true
+      },
+      "heat": 0.478,
+      "heat_sd": 1.88,
+      "audience_reaction_score": -0.257
+    },
+    "interpretation": {
+      "why_flagged": "Le passage recourt à un contraste binaire frappant et mémorisable (« champagne corks are popping on Wall Street. What about Main Street? Well, Main Street is getting the bill »), typique du slogan politique couplé à un appel à l'indignation sociale (appel à l'émotion).",
+      "why_chamber_boils": "Heritage & Greatbatch (1986) ont démontré que les formats rhétoriques à contraste binaire (« A vs B ») concentrent une part majeure des applaudissements parlementaires. Dans nos données, la catégorie Slogan affiche la plus forte hausse ponctuelle du taux de réaction explicite (+2,29 pp) et a quasi triplé entre 1988–1999 (0,5 %) et 2017–2026 (1,4 %) sous l'effet de la médiatisation.",
+      "pre_delivery_tip": "Compléter l'image rhétorique par l'incidence fiscale chiffrée par décile de revenu afin que l'argument reste vérifiable au-delà de la formule choc.",
+      "literature_ref": "Heritage & Greatbatch (1986) · Osnabrügge et al. (2021)"
+    }
+  },
+  {
+    "id": 43864,
+    "short_title": "Assemblée nationale — « L'art de se tirer des balles dans le pied »",
+    "tag": "Slogan / formule choc • Économie",
+    "badge_type": "category",
+    "source": "assemblee",
+    "date": "2015-11-30",
+    "clean_text": "Quant à l'ISF PME et ETI – entreprises de taille intermédiaire –, il est perçu en France comme une aide d'État, soit comme une pénalité. Dès que l'on veut l'alléger, on tombe sous les fourches caudines de la réglementation des aides d'État. Voilà l'exemple même d'un pays qui a l'art de se tirer des balles dans le pied !",
+    "suspected_passage": "Dès que l'on veut l'alléger, on tombe sous les fourches caudines de la réglementation des aides d'État. Voilà l'exemple même d'un pays qui a l'art de se tirer des balles dans le pied !",
+    "observed": {
+      "fallacieux": true,
+      "active_categories": [
+        "fallacy_slogan"
+      ],
+      "est_A": 0.7,
+      "est_V": 0.25,
+      "heat": 0.45,
+      "heat_sd": 1.78,
+      "audience_reaction_score": -0.152,
+      "audience_reaction_cue_any": 0,
+      "nrc_V_mean": 0.514
+    },
+    "full_model_pred": {
+      "fallacieux_proba": 0.8916,
+      "fallacieux": true,
+      "category_probas": {
+        "fallacy_ad_hominem": 0.5993,
+        "fallacy_appel_autorite": 0.0443,
+        "fallacy_appel_emotion": 0.7538,
+        "fallacy_fausse_cause": 0.0265,
+        "fallacy_slogan": 0.9482,
+        "fallacy_pente_glissante": 0.3302,
+        "fallacy_homme_de_paille": 0.1434,
+        "fallacy_faux_dilemme": 0.0347,
+        "fallacy_generalisation_hative": 0.4006,
+        "fallacy_tu_quoque": 0.0489,
+        "fallacy_appel_popularite": 0.0479,
+        "fallacy_autre": 0.5807
+      },
+      "category_flags": {
+        "fallacy_ad_hominem": false,
+        "fallacy_appel_autorite": false,
+        "fallacy_appel_emotion": true,
+        "fallacy_fausse_cause": false,
+        "fallacy_slogan": true,
+        "fallacy_pente_glissante": false,
+        "fallacy_homme_de_paille": false,
+        "fallacy_faux_dilemme": false,
+        "fallacy_generalisation_hative": false,
+        "fallacy_tu_quoque": false,
+        "fallacy_appel_popularite": false,
+        "fallacy_autre": true
+      },
+      "heat": 0.345,
+      "heat_sd": 1.43,
+      "audience_reaction_score": -0.168
+    },
+    "interpretation": {
+      "why_flagged": "Sur un sujet technique (fiscalité PME/ETI et réglementation européenne des aides d'État), la conclusion bascule dans une formule toute faite à fort impact exclamatif (« un pays qui a l'art de se tirer des balles dans le pied ! ») qui court-circuite l'analyse réglementaire.",
+      "why_chamber_boils": "La présence d'un point d'exclamation et d'une métaphore caricaturale fait passer la chaleur à +0,45 (+1,78 SD) alors que le thème fiscal est habituellement plus froid. Le slogan simplifie un arbitrage juridique complexe en auto-sabotage évident, suscitant adhésion bruyante d'un côté et agacement de l'autre.",
+      "pre_delivery_tip": "Préciser le mécanisme exact de blocage (seuils de notification européenne) pour obtenir une réponse technique du ministre plutôt qu'un échange de petites phrases.",
+      "literature_ref": "Heritage & Greatbatch (1986) · Goffredo et al. (2022)"
+    }
+  },
+  {
+    "id": 210583,
+    "short_title": "Assemblée nationale — « Cessez de dire que c'est la faute aux 35 heures »",
+    "tag": "Fausse cause • Raccourci causal",
+    "badge_type": "category",
+    "source": "assemblee",
+    "date": "2011-06-30",
+    "clean_text": "Les écologistes souhaitent construire une véritable politique publique de santé au travail, indépendante, accordant une place réelle à la prévention et adoptant une approche pluridisciplinaire en assurant au médecin une place de coordinateur. Non seulement cette proposition de loi est largement insuffisante, mais, plus encore, elle comporte de nombreux risques et n'améliorera pas la nécessaire confiance entre les médecins du travail et les salariés. S'agissant de la garantie de l'indépendance de la médecine du travail, il est important qu'il ne puisse y avoir de confusion entre ceux qui créent le risque et ceux dont la mission de santé publique est précisément de le prévenir. La médecine du travail a des défis à relever dans le contexte d'intensification du travail. À cet égard, cessez de dire que c'est la faute aux 35 heures : si on avait embauché, on n'aurait pas eu de problème.",
+    "suspected_passage": "À cet égard, cessez de dire que c'est la faute aux 35 heures : si on avait embauché, on n'aurait pas eu de problème.",
+    "observed": {
+      "fallacieux": true,
+      "active_categories": [
+        "fallacy_fausse_cause"
+      ],
+      "est_A": 0.6,
+      "est_V": 0.25,
+      "heat": 0.35,
+      "heat_sd": 1.45,
+      "audience_reaction_score": -0.152,
+      "audience_reaction_cue_any": 0,
+      "nrc_V_mean": 0.571
+    },
+    "full_model_pred": {
+      "fallacieux_proba": 0.6239,
+      "fallacieux": false,
+      "category_probas": {
+        "fallacy_ad_hominem": 0.1638,
+        "fallacy_appel_autorite": 0.0227,
+        "fallacy_appel_emotion": 0.1437,
+        "fallacy_fausse_cause": 0.947,
+        "fallacy_slogan": 0.1923,
+        "fallacy_pente_glissante": 0.1023,
+        "fallacy_homme_de_paille": 0.4083,
+        "fallacy_faux_dilemme": 0.0273,
+        "fallacy_generalisation_hative": 0.5034,
+        "fallacy_tu_quoque": 0.0117,
+        "fallacy_appel_popularite": 0.0142,
+        "fallacy_autre": 0.0513
+      },
+      "category_flags": {
+        "fallacy_ad_hominem": false,
+        "fallacy_appel_autorite": false,
+        "fallacy_appel_emotion": false,
+        "fallacy_fausse_cause": true,
+        "fallacy_slogan": false,
+        "fallacy_pente_glissante": false,
+        "fallacy_homme_de_paille": false,
+        "fallacy_faux_dilemme": false,
+        "fallacy_generalisation_hative": false,
+        "fallacy_tu_quoque": false,
+        "fallacy_appel_popularite": false,
+        "fallacy_autre": false
+      },
+      "heat": 0.222,
+      "heat_sd": 1.02,
+      "audience_reaction_score": -0.055
+    },
+    "interpretation": {
+      "why_flagged": "Le passage rejette une explication monocausale pour lui en substituer immédiatement une autre tout aussi simplificatrice (« si on avait embauché, on n'aurait pas eu de problème »), typique de la fausse cause / réduction causale.",
+      "why_chamber_boils": "L'effet thermique reste modéré (+0,35, soit +1,45 SD) comparé à l'ad hominem, et dans nos régressions la fausse cause ne déclenche pas d'explosion d'interruptions (−1,16 pp). Le discours irrite surtout par son raccourci logique, mais reste sur le terrain des politiques publiques plutôt que de l'attaque personnelle.",
+      "pre_delivery_tip": "Reconnaître le caractère multifactoriel du problème (organisation, effectifs, financement) avant de mettre en avant le levier prioritaire défendu.",
+      "literature_ref": "Goffredo et al. (2022)"
+    }
+  },
+  {
+    "id": 326367,
+    "short_title": "Sénat — « D'un café à un voyage aux Seychelles ! »",
+    "tag": "Pente glissante • Dérapage supposé",
+    "badge_type": "category",
+    "source": "senat",
+    "date": "2011-10-26",
+    "clean_text": "Mon propos vaudra également pour l'amendement n° 27 rectifié, monsieur le président. Nous nous opposons résolument à ces deux amendements. D'abord, cela commence à faire beaucoup de décrets. Ensuite, si nous sommes effectivement dans le domaine du symbole, monsieur le ministre, ne donnons pas le mauvais exemple ! On peut très bien commencer par un café, poursuivre par une caisse de champagne et finir par un voyage aux Seychelles !",
+    "suspected_passage": "On peut très bien commencer par un café, poursuivre par une caisse de champagne et finir par un voyage aux Seychelles !",
+    "observed": {
+      "fallacieux": true,
+      "active_categories": [
+        "fallacy_pente_glissante"
+      ],
+      "est_A": 0.6,
+      "est_V": 0.3,
+      "heat": 0.3,
+      "heat_sd": 1.28,
+      "audience_reaction_score": -0.101,
+      "audience_reaction_cue_any": 0,
+      "nrc_V_mean": 0.555
+    },
+    "full_model_pred": {
+      "fallacieux_proba": 0.8345,
+      "fallacieux": true,
+      "category_probas": {
+        "fallacy_ad_hominem": 0.6221,
+        "fallacy_appel_autorite": 0.0221,
+        "fallacy_appel_emotion": 0.352,
+        "fallacy_fausse_cause": 0.0632,
+        "fallacy_slogan": 0.1817,
+        "fallacy_pente_glissante": 0.9322,
+        "fallacy_homme_de_paille": 0.1875,
+        "fallacy_faux_dilemme": 0.4292,
+        "fallacy_generalisation_hative": 0.3585,
+        "fallacy_tu_quoque": 0.1768,
+        "fallacy_appel_popularite": 0.4284,
+        "fallacy_autre": 0.4069
+      },
+      "category_flags": {
+        "fallacy_ad_hominem": false,
+        "fallacy_appel_autorite": false,
+        "fallacy_appel_emotion": false,
+        "fallacy_fausse_cause": false,
+        "fallacy_slogan": false,
+        "fallacy_pente_glissante": true,
+        "fallacy_homme_de_paille": false,
+        "fallacy_faux_dilemme": true,
+        "fallacy_generalisation_hative": false,
+        "fallacy_tu_quoque": false,
+        "fallacy_appel_popularite": false,
+        "fallacy_autre": false
+      },
+      "heat": 0.203,
+      "heat_sd": 0.96,
+      "audience_reaction_score": -0.09
+    },
+    "interpretation": {
+      "why_flagged": "L'argument enchaîne trois étapes escalatoires sans preuve de causalité nécessaire (« commencer par un café, poursuivre par une caisse de champagne et finir par un voyage aux Seychelles ! ») pour discréditer un amendement dès le premier pas.",
+      "why_chamber_boils": "Parmi les 6 catégories de Goffredo et al. (2022), la pente glissante est celle dont l'effet contrôlé sur la chaleur est le plus modéré (+0,52 SD) et sans hausse significative des interruptions (−0,14 pp). L'image exagérée fait sourire ou agace ponctuellement, mais reste moins inflammable qu'une attaque ad hominem.",
+      "pre_delivery_tip": "Pointer précisément le seuil ou la faille juridique dans l'amendement (absence de plafond ou de contrôle) au lieu d'invoquer un scénario extrême hypothétique.",
+      "literature_ref": "Goffredo et al. (2022)"
+    }
+  },
+  {
+    "id": 699342,
+    "short_title": "US Congress — « Follow the rules of the Senate » (Contrôle négatif)",
+    "tag": "Contrôle négatif • Appel à l'autorité calme",
+    "badge_type": "control_neg",
+    "source": "us_congress",
+    "date": "1998-05-20",
+    "clean_text": "Mr. GRAMM. Mr. President, it is clear we are dealing with an issue of grave importance, representing tremendous amounts of money, with very strong passions on the issue. And, quite frankly, there is relatively little good information about the bill. We don't even know what the impact of this amendment would be in terms of the cost of the product on which the tax would be imposed. The logical thing to do is follow the rules of the Senate. The rules of the Senate are very clear. As long as a Senator wishes to speak, or answer questions, that Senator has the right to do it. I think, rather than interrupting the process, we would all be better off to just follow the rules of the Senate. On that basis, I object.",
+    "suspected_passage": "The logical thing to do is follow the rules of the Senate. The rules of the Senate are very clear. As long as a Senator wishes to speak, or answer questions, that Senator has the right to do it. I think, rather than interrupting the process, we would all be better off to just follow the rules of the Senate.",
+    "observed": {
+      "fallacieux": true,
+      "active_categories": [
+        "fallacy_appel_autorite",
+        "fallacy_autre"
+      ],
+      "est_A": 0.55,
+      "est_V": 0.45,
+      "heat": 0.1,
+      "heat_sd": 0.61,
+      "audience_reaction_score": -0.205,
+      "audience_reaction_cue_any": 0,
+      "nrc_V_mean": 0.544
+    },
+    "full_model_pred": {
+      "fallacieux_proba": 0.6184,
+      "fallacieux": false,
+      "category_probas": {
+        "fallacy_ad_hominem": 0.4477,
+        "fallacy_appel_autorite": 0.017,
+        "fallacy_appel_emotion": 0.5401,
+        "fallacy_fausse_cause": 0.04,
+        "fallacy_slogan": 0.1956,
+        "fallacy_pente_glissante": 0.1979,
+        "fallacy_homme_de_paille": 0.2375,
+        "fallacy_faux_dilemme": 0.0699,
+        "fallacy_generalisation_hative": 0.1275,
+        "fallacy_tu_quoque": 0.0532,
+        "fallacy_appel_popularite": 0.0679,
+        "fallacy_autre": 0.3011
+      },
+      "category_flags": {
+        "fallacy_ad_hominem": false,
+        "fallacy_appel_autorite": false,
+        "fallacy_appel_emotion": false,
+        "fallacy_fausse_cause": false,
+        "fallacy_slogan": false,
+        "fallacy_pente_glissante": false,
+        "fallacy_homme_de_paille": false,
+        "fallacy_faux_dilemme": false,
+        "fallacy_generalisation_hative": false,
+        "fallacy_tu_quoque": false,
+        "fallacy_appel_popularite": false,
+        "fallacy_autre": false
+      },
+      "heat": 0.063,
+      "heat_sd": 0.49,
+      "audience_reaction_score": -0.233
+    },
+    "interpretation": {
+      "why_flagged": "Le discours s'appuie sur le règlement institutionnel comme argument d'autorité clôturant la discussion (« The logical thing to do is follow the rules of the Senate. The rules of the Senate are very clear ») plutôt que de répondre au fond de l'amendement.",
+      "why_chamber_boils": "C'est notre **contrôle négatif** du White Book : contrairement à l'ad hominem ou au slogan, l'appel à l'autorité affiche une chaleur très faible (heat = +0,10) et est associé dans nos régressions à une **baisse significative** des interruptions (−0,99 pp, p = 0,003). Invoquer une règle ou une instance légitime tend à refroidir la séance plutôt qu'à l'enflammer.",
+      "pre_delivery_tip": "Utile pour apaiser la procédure ; pour convaincre sur le fond, associer le rappel du règlement aux données factuelles attendues sur l'impact du texte.",
+      "literature_ref": "White Book — Contrôle négatif (Section 3)"
+    }
+  },
+  {
+    "id": 117837,
+    "short_title": "Assemblée nationale — Indignation sur la santé SANS sophisme",
+    "tag": "Contraste clé • Sujet chaud, 0 sophisme",
+    "badge_type": "clean_hot",
+    "source": "assemblee",
+    "date": "2019-02-13",
+    "clean_text": "Si nous faisions fi deux minutes de nos appartenances politiques pour regarder seulement la situation autour de nous, dans nos circonscriptions, en termes de maladie, en termes de malbouffe, et sachant que nous disposons de toutes les études nécessaires, nous prendrions des décisions. Moi, je suis outrée, lorsque je constate, dans la circonscription où je suis élue, que, depuis des années, rien ne bouge pas, ni sur le sel, ni sur le sucre…. Des gens ont été amputés, à cause de leur diabète, d'autres sont devenus invalides à la suite d'une attaque, certains sont morts. Mais on laisse filer en disant juste qu'il n'est pas possible d'agir. Pourquoi ? Permettez-moi d'échanger une expérience avec vous. Une loi sur le sucre pour les outre-mer a été adoptée.",
+    "suspected_passage": null,
+    "observed": {
+      "fallacieux": false,
+      "active_categories": [],
+      "est_A": 0.85,
+      "est_V": 0.1,
+      "heat": 0.75,
+      "heat_sd": 2.79,
+      "audience_reaction_score": -0.152,
+      "audience_reaction_cue_any": 0,
+      "nrc_V_mean": 0.52
+    },
+    "full_model_pred": {
+      "fallacieux_proba": 0.8179,
+      "fallacieux": true,
+      "category_probas": {
+        "fallacy_ad_hominem": 0.7938,
+        "fallacy_appel_autorite": 0.1578,
+        "fallacy_appel_emotion": 0.8438,
+        "fallacy_fausse_cause": 0.3092,
+        "fallacy_slogan": 0.3419,
+        "fallacy_pente_glissante": 0.6897,
+        "fallacy_homme_de_paille": 0.7359,
+        "fallacy_faux_dilemme": 0.4739,
+        "fallacy_generalisation_hative": 0.66,
+        "fallacy_tu_quoque": 0.611,
+        "fallacy_appel_popularite": 0.1042,
+        "fallacy_autre": 0.3854
+      },
+      "category_flags": {
+        "fallacy_ad_hominem": true,
+        "fallacy_appel_autorite": false,
+        "fallacy_appel_emotion": true,
+        "fallacy_fausse_cause": false,
+        "fallacy_slogan": false,
+        "fallacy_pente_glissante": false,
+        "fallacy_homme_de_paille": false,
+        "fallacy_faux_dilemme": true,
+        "fallacy_generalisation_hative": true,
+        "fallacy_tu_quoque": true,
+        "fallacy_appel_popularite": false,
+        "fallacy_autre": false
+      },
+      "heat": 0.488,
+      "heat_sd": 1.91,
+      "audience_reaction_score": 0.852
+    },
+    "interpretation": {
+      "why_flagged": "Aucun sophisme détecté (`fallacieux = False`). L'oratrice exprime une forte indignation (« Moi, je suis outrée... ») sur un sujet grave de santé publique (maladie, malbouffe), tout en appelant explicitement à dépasser les clivages partisans et à s'appuyer sur les études disponibles.",
+      "why_chamber_boils": "Cet exemple illustre la valeur sociétale centrale du White Book : **séparer un discours chaud parce que le sujet est grave et engagé d'un discours chaud parce qu'il manipule ou attaque**. La chaleur est aussi élevée que nos exemples les plus virulents (heat = +0,75, +2,79 SD), mais elle provient de l'urgence du sujet et d'un appel factuel aux études — pas d'un raisonnement fallacieux.",
+      "pre_delivery_tip": "Exemple de prise de parole passionnée mais démocratiquement saine : l'émotion porte l'urgence d'un constat de terrain sans attaquer l'intégrité des collègues ni caricaturer leurs positions.",
+      "literature_ref": "White Book — Valeur sociétale (Section 4)"
+    }
+  }
+]
